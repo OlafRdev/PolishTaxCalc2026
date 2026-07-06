@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Globalization;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -21,37 +22,64 @@ namespace PolishTaxCalc2026
             InitializeComponent();
         }
 
-        private void fileClose(object sender, RoutedEventArgs e)
+        private void FileClose(object sender, RoutedEventArgs e)
         {
             Close();
         }
 
-        private void editCut(object sender, RoutedEventArgs e)
+        private void EditCut(object sender, RoutedEventArgs e)
         {
             Clipboard.SetText(incomeInput.Text);
             incomeInput.Text = "";
         }
 
-        private void editCopy(object sender, RoutedEventArgs e)
+        private void EditCopy(object sender, RoutedEventArgs e)
         {
             Clipboard.SetText(incomeInput.Text);
         }
 
-        private void infoClick(object sender, RoutedEventArgs e)
+        private void EditPaste(object sender, RoutedEventArgs e)
         {
-            if (TaxTabs.SelectedIndex == 0)
+            incomeInput.Text = Clipboard.GetText();
+        }
+
+        private void InfoClick(object sender, RoutedEventArgs e)
+        {
+            if (TaxTabs.SelectedItem == ProgTaxTab)
             {
                 MessageBox.Show("Skala podatkowa\n\nSkala podatkowa jest domyślną formą opodatkowania PIT.\nW Polsce skala podatkowa składa się z dwóch stawek, oraz kwoty wolnej, składki zdrowotnej w wysokości 9% i daniny solidarnościowej.\nPrzy takiej formie opodatkowania możliwe jest skorzystanie z różnego rodzaju ulg.", "Skala podatkowa", MessageBoxButton.OK, MessageBoxImage.Information);
 
             }
-            else if (TaxTabs.SelectedIndex == 1)
+            else if (TaxTabs.SelectedItem == FlatTaxTab)
             {
                 MessageBox.Show("Podatek liniowy\n\nPodatek liniowy jest formą opodatkowania PIT, w której obowiązuje jednolita stawka podatku w wysokości 19%.\nW przypadku tej formy opodatkowania nie ma kwoty wolnej od podatku, ani możliwości skorzystania z ulg.", "Podatek liniowy", MessageBoxButton.OK, MessageBoxImage.Information);
             }
-            else if (TaxTabs.SelectedIndex == 2)
+            else if (TaxTabs.SelectedItem == LumpSumTab)
             {
                 MessageBox.Show("Ryczałt od przychodów ewidencjonowanych\n\nRyczałt od przychodów ewidencjonowanych jest formą opodatkowania PIT, w której obowiązuje zryczałtowana stawka podatku w wysokości zależnej od rodzaju prowadzonej działalności.\nW przypadku tej formy opodatkowania nie ma kwoty wolnej od podatku, ani możliwości skorzystania z ulg.", "Ryczałt od przychodów ewidencjonowanych", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
-    }
+
+        private void CalcClick(object sender, RoutedEventArgs e)
+        {
+            if (!decimal.TryParse(incomeInput.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out decimal income))
+            {
+                MessageBox.Show("Podaj poprawną liczbę.");
+                incomeInput.Focus();
+                return;
+            }
+            if(TaxTabs.SelectedItem == ProgTaxTab)
+            {
+            
+            }
+            else if (TaxTabs.SelectedItem == FlatTaxTab)
+            {
+
+            }
+            else if(TaxTabs.SelectedItem == LumpSumTab)
+            {
+
+            }
+        }
+}
 }
