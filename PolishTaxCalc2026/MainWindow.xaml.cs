@@ -120,7 +120,47 @@ namespace PolishTaxCalc2026
             }
             if (TaxTabs.SelectedItem == ProgTaxTab)
             {
+                ZusType selectedZus = ZusType.Duzy;
+                bool chorobowe = true;
 
+                if (progUlgaZUS.IsChecked == true)
+                {
+                    selectedZus = ZusType.UlgaStart;
+                }
+                else if (progPrefZUS.IsChecked == true)
+                {
+                    selectedZus = ZusType.Preferencyjny;
+                }
+                else if (progDuzyZUS.IsChecked == true)
+                {
+                    selectedZus = ZusType.Duzy;
+                }
+
+                if (pChor.IsChecked == true)
+                {
+                    chorobowe = true;
+                }
+                else
+                {
+                    chorobowe = false;
+                }
+
+                ProgCalculator calculator = new ProgCalculator();
+
+                decimal tax = calculator.CalculateTax(income, selectedZus, chorobowe);
+                decimal zus = ZusCalc.CalculateYearlyZUS(selectedZus, chorobowe);
+                decimal nfz = calculator.CalculateYearlyNFZ(income, selectedZus, chorobowe);
+                decimal soltax = calculator.CalculateSolidarityTax(income, selectedZus, chorobowe);
+                decimal total = tax + zus + nfz + soltax;
+                decimal net = income - total;
+
+                ResultLabel.Content =
+                    $"Podatek PIT: {tax:C}\n" +
+                    $"Roczny ZUS: {zus:C}\n" +
+                    $"Roczna składka zdrowotna: {nfz:C}\n" +
+                    $"Danina solidarnościowa: {soltax:C}\n" +
+                    $"Obciążenia razem: {total:C}\n" +
+                    $"Dochód netto: {net:C}";
             }
             else if (TaxTabs.SelectedItem == FlatTaxTab)
             {
@@ -153,7 +193,7 @@ namespace PolishTaxCalc2026
 
                 decimal tax = calculator.CalculateTax(income, selectedZus, chorobowe);
                 decimal zus = ZusCalc.CalculateYearlyZUS(selectedZus, chorobowe);
-                decimal nfz = calculator.CalculateYearlyNFZ(income);
+                decimal nfz = calculator.CalculateYearlyNFZ(income, selectedZus, chorobowe);
                 decimal soltax = calculator.CalculateSolidarityTax(income, selectedZus, chorobowe);
                 decimal total = tax + zus + nfz + soltax;
                 decimal net = income - total;

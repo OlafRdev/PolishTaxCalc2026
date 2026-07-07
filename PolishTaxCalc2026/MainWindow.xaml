@@ -89,9 +89,9 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <RadioButton GroupName="ProgZUS" Content="Ulga na start" FontSize="16" Grid.Column="1"/>
-                                        <RadioButton GroupName="ProgZUS" Content="Preferencyjny ZUS" FontSize="16" Grid.Column="3"/>
-                                        <RadioButton GroupName="ProgZUS" Content="Duży ZUS" FontSize="16" Grid.Column="5" IsChecked="True"/>
+                                        <RadioButton GroupName="ProgZUS" Content="Ulga na start" FontSize="16" Grid.Column="1" x:Name="progUlgaZUS"/>
+                                        <RadioButton GroupName="ProgZUS" Content="Preferencyjny ZUS" FontSize="16" Grid.Column="3" x:Name="progPrefZUS"/>
+                                        <RadioButton GroupName="ProgZUS" Content="Duży ZUS" FontSize="16" Grid.Column="5" IsChecked="True" x:Name="progDuzyZUS"/>
                                     </Grid>
                                     <CheckBox Content="Dobrowolne ubezpiecznie chorobowe" FontSize="16" IsChecked="True" HorizontalAlignment="Center" Margin="0,5" x:Name="pChor"/>
                                 </StackPanel>

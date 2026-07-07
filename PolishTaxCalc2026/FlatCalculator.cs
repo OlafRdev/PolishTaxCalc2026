@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices.JavaScript;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -18,9 +19,10 @@ namespace PolishTaxCalc2026
             return tax;
         }
 
-        public decimal CalculateNFZ(decimal income)
+        public decimal CalculateNFZ(decimal income, ZusType zusType, bool chorobowe)
         {
-            decimal nfz = Math.Round((0.049m * (income/12)), 2);
+            decimal zus = ZusCalc.CalculateYearlyZUS(zusType, chorobowe);
+            decimal nfz = Math.Round((0.049m * ((income-zus)/12)), 2);
             if(nfz <= 432.54m)
             {
                 nfz = 432.54m;
@@ -28,9 +30,9 @@ namespace PolishTaxCalc2026
             return nfz;
         }
 
-        public decimal CalculateYearlyNFZ(decimal income)
+        public decimal CalculateYearlyNFZ(decimal income, ZusType zusType, bool chorobowe)
         {
-            decimal nfz = CalculateNFZ(income);
+            decimal nfz = CalculateNFZ(income, zusType, chorobowe);
             nfz = Math.Round(nfz*12, 2);
             return nfz;
         }
