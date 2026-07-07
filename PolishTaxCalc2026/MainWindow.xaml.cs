@@ -74,8 +74,49 @@ namespace PolishTaxCalc2026
             }
             else if (TaxTabs.SelectedItem == FlatTaxTab)
             {
+                ZusType selectedZus = ZusType.Duzy;
+                bool chorobowe = true;
 
+                if(flatUlgaZUS.IsChecked == true)
+                {
+                    selectedZus = ZusType.UlgaStart;
+                }
+                else if(flatPrefZUS.IsChecked == true)
+                {
+                    selectedZus = ZusType.Preferencyjny;
+                }
+                else if(flatDuzyZUS.IsChecked == true)
+                {
+                    selectedZus = ZusType.Duzy;
+                }
+
+                if(fChor.IsChecked == true)
+                {
+                    chorobowe = true;
+                }
+                else
+                {
+                    chorobowe = false;
+                }
+
+                FlatCalculator calculator = new FlatCalculator();
+
+                decimal tax = calculator.CalculateTax(income, selectedZus, chorobowe);
+                decimal zus = calculator.CalculateYearlyZUS(selectedZus, chorobowe);
+                decimal nfz = calculator.CalculateYearlyNFZ(income);
+                decimal soltax = calculator.CalculateSolidarityTax(income, selectedZus, chorobowe);
+                decimal total = tax + zus + nfz + soltax;
+                decimal net = income - total;
+
+                ResultLabel.Content =
+                    $"Podatek: {tax:C}\n" +
+                    $"Roczny ZUS: {zus:C}\n" +
+                    $"Roczna składka zdrowotna: {nfz:C}\n" +
+                    $"Danina solidarnościowa: {soltax:C}\n" +
+                    $"Obciążenia razem: {total:C}\n" +
+                    $"Dochód netto: {net:C}";
             }
+        
             else if(TaxTabs.SelectedItem == LumpSumTab)
             {
 

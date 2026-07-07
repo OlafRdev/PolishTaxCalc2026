@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PolishTaxCalc2026"
         mc:Ignorable="d"
-        Title="PolishTaxCalc2026" Height="850" Width="550">
+        Title="PolishTaxCalc2026" Height="900" Width="550">
     <Grid>
         <Menu>
             <MenuItem Header="Plik">
@@ -45,115 +45,125 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
+                <RowDefinition Height="180"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <Label Grid.Row="0" Content="Podaj podstawę opodatkowania" HorizontalAlignment="Center" FontSize="24"/>
+            <Label Grid.Row="0" Content="Podaj roczny dochód" HorizontalAlignment="Center" FontSize="24"/>
             <TextBox Grid.Row="1" HorizontalAlignment="Center" Margin="0,10,0,20" TextWrapping="Wrap" Width="250" FontSize="20" x:Name="incomeInput"/>
             <Grid Grid.Row="2">
                 <TabControl x:Name="TaxTabs">
                     <TabItem Header="Skala podatkowa" x:Name="ProgTaxTab">
-                        <Grid Background="#FFE5E5E5">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="4*"/>
-                                <ColumnDefinition Width="5*"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel Margin="10" Grid.ColumnSpan="2">
-                                <Label Content="Ulgi podatkowe:" FontSize="20"/>
-                                <StackPanel Orientation="Horizontal">
-                                    <Label Content="Ilość dzieci" FontSize="16"/>
-                                    <ComboBox Width="50" Margin="5" x:Name="childrenInput">
-                                        <ComboBoxItem Content="0"/>
-                                        <ComboBoxItem Content="1"/>
-                                        <ComboBoxItem Content="2"/>
-                                        <ComboBoxItem Content="3"/>
-                                        <ComboBoxItem Content="4"/>
-                                        <ComboBoxItem Content=">4"/>
-                                    </ComboBox>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <Grid Background="#FFE5E5E5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="4*"/>
+                                    <ColumnDefinition Width="5*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="10" Grid.ColumnSpan="2">
+                                    <Label Content="Ulgi podatkowe:" FontSize="20"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Label Content="Ilość dzieci" FontSize="16"/>
+                                        <ComboBox Width="50" Margin="5" x:Name="childrenInput">
+                                            <ComboBoxItem Content="0"/>
+                                            <ComboBoxItem Content="1"/>
+                                            <ComboBoxItem Content="2"/>
+                                            <ComboBoxItem Content="3"/>
+                                            <ComboBoxItem Content="4"/>
+                                            <ComboBoxItem Content=">4"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <CheckBox Content="Wspólne rozliczenie (małżeństwo)" FontSize="16" Margin="0,5"/>
+                                    <CheckBox Content="Ulga na internet" FontSize="16" Margin="0,5"/>
+                                    <CheckBox Content="Ulga dla młodych" FontSize="16" Margin="0,5"/>
+                                    <CheckBox Content="Ulga na powrót" FontSize="16" Margin="0,5"/>
+                                    <CheckBox Content="Odliczenie na OPP" FontSize="16" Margin="0,5"/>
+                                    <Label Content="Wybierz ZUS:" FontSize="20"/>
+                                    <Grid Grid.Row="3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <RadioButton GroupName="ProgZUS" Content="Ulga na start" FontSize="16" Grid.Column="1"/>
+                                        <RadioButton GroupName="ProgZUS" Content="Preferencyjny ZUS" FontSize="16" Grid.Column="3"/>
+                                        <RadioButton GroupName="ProgZUS" Content="Duży ZUS" FontSize="16" Grid.Column="5" IsChecked="True"/>
+                                    </Grid>
+                                    <CheckBox Content="Dobrowolne ubezpiecznie chorobowe" FontSize="16" IsChecked="True" HorizontalAlignment="Center" Margin="0,5" x:Name="pChor"/>
                                 </StackPanel>
-                                <CheckBox Content="Wspólne rozliczenie (małżeństwo)" FontSize="16" Margin="0,5"/>
-                                <CheckBox Content="Ulga na internet" FontSize="16" Margin="0,5"/>
-                                <CheckBox Content="Ulga dla młodych" FontSize="16" Margin="0,5"/>
-                                <CheckBox Content="Ulga na powrót" FontSize="16" Margin="0,5"/>
-                                <CheckBox Content="Odliczenie na OPP" FontSize="16" Margin="0,5"/>
-                                <Label Content="Wybierz ZUS:" FontSize="20"/>
-                                <Grid Grid.Row="3">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <RadioButton GroupName="ProgZUS" Content="Ulga na start" FontSize="16" Grid.Column="1"/>
-                                    <RadioButton GroupName="ProgZUS" Content="Preferencyjny ZUS" FontSize="16" Grid.Column="3"/>
-                                    <RadioButton GroupName="ProgZUS" Content="Duży ZUS" FontSize="16" Grid.Column="5" IsChecked="True"/>
-                                </Grid>
-                            </StackPanel>
-                        </Grid>
+                            </Grid>
+                        </ScrollViewer>
                     </TabItem>
                     <TabItem Header="Podatek liniowy" x:Name="FlatTaxTab">
-                        <Grid Background="#FFE5E5E5">
-                            <StackPanel Margin="10">
-                                <Label Content="Wybierz stawkę podatku:" FontSize="20"/>
-                                <RadioButton GroupName="Liniowy" Content="5% (IP box)" FontSize="16" Margin="0,5"/>
-                                <RadioButton GroupName="Liniowy" Content="19%" FontSize="16" Margin="0,5" IsChecked="True"/>
-                                <Label Content="Wybierz ZUS:" FontSize="20"/>
-                                <Grid Grid.Row="3">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <RadioButton GroupName="FlatZUS" Content="Ulga na start" FontSize="16" Grid.Column="1"/>
-                                    <RadioButton GroupName="FlatZUS" Content="Preferencyjny ZUS" FontSize="16" Grid.Column="3"/>
-                                    <RadioButton GroupName="FlatZUS" Content="Duży ZUS" FontSize="16" Grid.Column="5" IsChecked="True"/>
-                                </Grid>
-                            </StackPanel>
-                        </Grid>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <Grid Background="#FFE5E5E5">
+                                <StackPanel Margin="10">
+                                    <Label Content="Wybierz ZUS:" FontSize="20"/>
+                                    <Grid Grid.Row="3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <RadioButton GroupName="FlatZUS" Content="Ulga na start" FontSize="16" Grid.Column="1" x:Name="flatUlgaZUS"/>
+                                        <RadioButton GroupName="FlatZUS" Content="Preferencyjny ZUS" FontSize="16" Grid.Column="3" x:Name="flatPrefZUS"/>
+                                        <RadioButton GroupName="FlatZUS" Content="Duży ZUS" FontSize="16" Grid.Column="5" IsChecked="True" x:Name="flatDuzyZUS"/>
+                                    </Grid>
+                                    <CheckBox Content="Dobrowolne ubezpiecznie chorobowe" FontSize="16" IsChecked="True" HorizontalAlignment="Center" Margin="0,5" x:Name="fChor"/>
+                                </StackPanel>
+                            </Grid>
+                        </ScrollViewer>
                     </TabItem>
                     <TabItem Header="Ryczałt" x:Name="LumpSumTab">
-                        <Grid Background="#FFE5E5E5">
-                            <StackPanel Margin="10">
-                                <Label Content="Wybierz stawkę ryczałtu:" FontSize="20"/>
-                                <RadioButton GroupName="Ryczalt" Content="2%" FontSize="16" Margin="0,5"/>
-                                <RadioButton GroupName="Ryczalt" Content="3%" FontSize="16" Margin="0,5"/>
-                                <RadioButton GroupName="Ryczalt" Content="5,5%" FontSize="16" Margin="0,5"/>
-                                <RadioButton GroupName="Ryczalt" Content="8,5%" FontSize="16" Margin="0,5"/>
-                                <RadioButton GroupName="Ryczalt" Content="10%" FontSize="16" Margin="0,5"/>
-                                <RadioButton GroupName="Ryczalt" Content="12%" FontSize="16" Margin="0,5"/>
-                                <RadioButton GroupName="Ryczalt" Content="12,5%" FontSize="16" Margin="0,5"/>
-                                <RadioButton GroupName="Ryczalt" Content="14%" FontSize="16" Margin="0,5"/>
-                                <RadioButton GroupName="Ryczalt" Content="15%" FontSize="16" Margin="0,5"/>
-                                <RadioButton GroupName="Ryczalt" Content="17%" FontSize="16" Margin="0,5"/>
-                                <Label Content="Wybierz ZUS:" FontSize="20"/>
-                                <Grid Grid.Row="3">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <RadioButton GroupName="RyczaltZUS" Content="Ulga na start" FontSize="16" Grid.Column="1"/>
-                                    <RadioButton GroupName="RyczaltZUS" Content="Preferencyjny ZUS" FontSize="16" Grid.Column="3"/>
-                                    <RadioButton GroupName="RyczaltZUS" Content="Duży ZUS" FontSize="16" Grid.Column="5" IsChecked="True"/>
-                                </Grid>
-                            </StackPanel>
-                        </Grid>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <Grid Background="#FFE5E5E5">
+                                <StackPanel Margin="10">
+                                    <Label Content="Wybierz stawkę ryczałtu:" FontSize="20"/>
+                                    <RadioButton GroupName="Ryczalt" Content="2%" FontSize="16" Margin="0,5"/>
+                                    <RadioButton GroupName="Ryczalt" Content="3%" FontSize="16" Margin="0,5"/>
+                                    <RadioButton GroupName="Ryczalt" Content="5,5%" FontSize="16" Margin="0,5"/>
+                                    <RadioButton GroupName="Ryczalt" Content="8,5%" FontSize="16" Margin="0,5"/>
+                                    <RadioButton GroupName="Ryczalt" Content="10%" FontSize="16" Margin="0,5"/>
+                                    <RadioButton GroupName="Ryczalt" Content="12%" FontSize="16" Margin="0,5" IsChecked="True"/>
+                                    <RadioButton GroupName="Ryczalt" Content="12,5%" FontSize="16" Margin="0,5"/>
+                                    <RadioButton GroupName="Ryczalt" Content="14%" FontSize="16" Margin="0,5"/>
+                                    <RadioButton GroupName="Ryczalt" Content="15%" FontSize="16" Margin="0,5"/>
+                                    <RadioButton GroupName="Ryczalt" Content="17%" FontSize="16" Margin="0,5"/>
+                                    <Label Content="Wybierz ZUS:" FontSize="20"/>
+                                    <Grid Grid.Row="3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <RadioButton GroupName="RyczaltZUS" Content="Ulga na start" FontSize="16" Grid.Column="1"/>
+                                        <RadioButton GroupName="RyczaltZUS" Content="Preferencyjny ZUS" FontSize="16" Grid.Column="3"/>
+                                        <RadioButton GroupName="RyczaltZUS" Content="Duży ZUS" FontSize="16" Grid.Column="5" IsChecked="True"/>
+                                    </Grid>
+                                    <CheckBox Content="Dobrowolne ubezpiecznie chorobowe" FontSize="16" IsChecked="True" HorizontalAlignment="Center" Margin="0,5" x:Name="rChor"/>
+                                </StackPanel>
+                            </Grid>
+                        </ScrollViewer>
                     </TabItem>
                 </TabControl>
 
             </Grid>
-            <Grid Grid.Row="3" Margin="0,20,0,0">
+            <Grid Grid.Row="3" Margin="10" HorizontalAlignment="Center">
+                <Label x:Name="ResultLabel" Content="" FontSize="18" VerticalAlignment="Top"/>
+            </Grid>
+            <Grid Grid.Row="4" Margin="0,20,0,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
