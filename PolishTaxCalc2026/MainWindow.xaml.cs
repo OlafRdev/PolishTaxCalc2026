@@ -114,7 +114,7 @@ namespace PolishTaxCalc2026
 
             if (!decimal.TryParse(incomeInput.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out decimal income))
             {
-                MessageBox.Show("Podaj poprawną liczbę.");
+                MessageBox.Show("Podaj poprawną liczbę.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
                 incomeInput.Focus();
                 return;
             }
