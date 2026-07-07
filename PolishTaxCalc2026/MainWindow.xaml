@@ -127,16 +127,16 @@
                             <Grid Background="#FFE5E5E5">
                                 <StackPanel Margin="10">
                                     <Label Content="Wybierz stawkę ryczałtu:" FontSize="20"/>
-                                    <RadioButton GroupName="Ryczalt" Content="2%" FontSize="16" Margin="0,5"/>
-                                    <RadioButton GroupName="Ryczalt" Content="3%" FontSize="16" Margin="0,5"/>
-                                    <RadioButton GroupName="Ryczalt" Content="5,5%" FontSize="16" Margin="0,5"/>
-                                    <RadioButton GroupName="Ryczalt" Content="8,5%" FontSize="16" Margin="0,5"/>
-                                    <RadioButton GroupName="Ryczalt" Content="10%" FontSize="16" Margin="0,5"/>
-                                    <RadioButton GroupName="Ryczalt" Content="12%" FontSize="16" Margin="0,5" IsChecked="True"/>
-                                    <RadioButton GroupName="Ryczalt" Content="12,5%" FontSize="16" Margin="0,5"/>
-                                    <RadioButton GroupName="Ryczalt" Content="14%" FontSize="16" Margin="0,5"/>
-                                    <RadioButton GroupName="Ryczalt" Content="15%" FontSize="16" Margin="0,5"/>
-                                    <RadioButton GroupName="Ryczalt" Content="17%" FontSize="16" Margin="0,5"/>
+                                    <RadioButton GroupName="Ryczalt" Content="2%" FontSize="16" Margin="0,5" x:Name="rate2"/>
+                                    <RadioButton GroupName="Ryczalt" Content="3%" FontSize="16" Margin="0,5" x:Name="rate3"/>
+                                    <RadioButton GroupName="Ryczalt" Content="5,5%" FontSize="16" Margin="0,5" x:Name="rate55"/>
+                                    <RadioButton GroupName="Ryczalt" Content="8,5%" FontSize="16" Margin="0,5" x:Name="rate85"/>
+                                    <RadioButton GroupName="Ryczalt" Content="10%" FontSize="16" Margin="0,5" x:Name="rate10"/>
+                                    <RadioButton GroupName="Ryczalt" Content="12%" FontSize="16" Margin="0,5" x:Name="rate12" IsChecked="True"/>
+                                    <RadioButton GroupName="Ryczalt" Content="12,5%" FontSize="16" Margin="0,5" x:Name="rate125"/>
+                                    <RadioButton GroupName="Ryczalt" Content="14%" FontSize="16" Margin="0,5" x:Name="rate14"/>
+                                    <RadioButton GroupName="Ryczalt" Content="15%" FontSize="16" Margin="0,5" x:Name="rate15"/>
+                                    <RadioButton GroupName="Ryczalt" Content="17%" FontSize="16" Margin="0,5" x:Name="rate17"/>
                                     <Label Content="Wybierz ZUS:" FontSize="20"/>
                                     <Grid Grid.Row="3">
                                         <Grid.ColumnDefinitions>
@@ -148,9 +148,9 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <RadioButton GroupName="RyczaltZUS" Content="Ulga na start" FontSize="16" Grid.Column="1"/>
-                                        <RadioButton GroupName="RyczaltZUS" Content="Preferencyjny ZUS" FontSize="16" Grid.Column="3"/>
-                                        <RadioButton GroupName="RyczaltZUS" Content="Duży ZUS" FontSize="16" Grid.Column="5" IsChecked="True"/>
+                                        <RadioButton GroupName="RyczaltZUS" Content="Ulga na start" FontSize="16" Grid.Column="1" x:Name="RyczaltUlgaZUS"/>
+                                        <RadioButton GroupName="RyczaltZUS" Content="Preferencyjny ZUS" FontSize="16" Grid.Column="3" x:Name="RyczaltPrefZUS"/>
+                                        <RadioButton GroupName="RyczaltZUS" Content="Duży ZUS" FontSize="16" Grid.Column="5" IsChecked="True" x:Name="RyczaltDuzyZUS"/>
                                     </Grid>
                                     <CheckBox Content="Dobrowolne ubezpiecznie chorobowe" FontSize="16" IsChecked="True" HorizontalAlignment="Center" Margin="0,5" x:Name="rChor"/>
                                 </StackPanel>

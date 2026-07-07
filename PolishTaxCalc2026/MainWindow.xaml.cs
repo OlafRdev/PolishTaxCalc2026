@@ -43,6 +43,54 @@ namespace PolishTaxCalc2026
             incomeInput.Text = Clipboard.GetText();
         }
 
+        private LumpSumRate GetLumpSumRate()
+        {
+            if (rate2.IsChecked == true)
+            {
+                return LumpSumRate.Rate2;
+            }
+            else if (rate3.IsChecked == true)
+            {
+                return LumpSumRate.Rate3;
+            }
+            else if (rate55.IsChecked == true)
+            {
+                return LumpSumRate.Rate55;
+            }
+            else if (rate85.IsChecked == true)
+            {
+                return LumpSumRate.Rate85;
+            }
+            else if (rate10.IsChecked == true)
+            {
+                return LumpSumRate.Rate10;
+            }
+            else if (rate12.IsChecked == true)
+            {
+                return LumpSumRate.Rate12;
+            }
+            else if (rate125.IsChecked == true)
+            {
+                return LumpSumRate.Rate125;
+            }
+            else if (rate14.IsChecked == true)
+            {
+                return LumpSumRate.Rate14;
+            }
+            else if (rate15.IsChecked == true)
+            {
+                return LumpSumRate.Rate15;
+            }
+            else if (rate17.IsChecked == true)
+            {
+                return LumpSumRate.Rate17;
+            }
+            else
+            {
+                return LumpSumRate.Rate12;
+            }
+        }
+
         private void InfoClick(object sender, RoutedEventArgs e)
         {
             if (TaxTabs.SelectedItem == ProgTaxTab)
@@ -62,35 +110,37 @@ namespace PolishTaxCalc2026
 
         private void CalcClick(object sender, RoutedEventArgs e)
         {
+            ZusCalculator ZusCalc = new ZusCalculator();
+
             if (!decimal.TryParse(incomeInput.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out decimal income))
             {
                 MessageBox.Show("Podaj poprawną liczbę.");
                 incomeInput.Focus();
                 return;
             }
-            if(TaxTabs.SelectedItem == ProgTaxTab)
+            if (TaxTabs.SelectedItem == ProgTaxTab)
             {
-            
+
             }
             else if (TaxTabs.SelectedItem == FlatTaxTab)
             {
                 ZusType selectedZus = ZusType.Duzy;
                 bool chorobowe = true;
 
-                if(flatUlgaZUS.IsChecked == true)
+                if (flatUlgaZUS.IsChecked == true)
                 {
                     selectedZus = ZusType.UlgaStart;
                 }
-                else if(flatPrefZUS.IsChecked == true)
+                else if (flatPrefZUS.IsChecked == true)
                 {
                     selectedZus = ZusType.Preferencyjny;
                 }
-                else if(flatDuzyZUS.IsChecked == true)
+                else if (flatDuzyZUS.IsChecked == true)
                 {
                     selectedZus = ZusType.Duzy;
                 }
 
-                if(fChor.IsChecked == true)
+                if (fChor.IsChecked == true)
                 {
                     chorobowe = true;
                 }
@@ -102,25 +152,68 @@ namespace PolishTaxCalc2026
                 FlatCalculator calculator = new FlatCalculator();
 
                 decimal tax = calculator.CalculateTax(income, selectedZus, chorobowe);
-                decimal zus = calculator.CalculateYearlyZUS(selectedZus, chorobowe);
+                decimal zus = ZusCalc.CalculateYearlyZUS(selectedZus, chorobowe);
                 decimal nfz = calculator.CalculateYearlyNFZ(income);
                 decimal soltax = calculator.CalculateSolidarityTax(income, selectedZus, chorobowe);
                 decimal total = tax + zus + nfz + soltax;
                 decimal net = income - total;
 
                 ResultLabel.Content =
-                    $"Podatek: {tax:C}\n" +
+                    $"Podatek PIT: {tax:C}\n" +
                     $"Roczny ZUS: {zus:C}\n" +
                     $"Roczna składka zdrowotna: {nfz:C}\n" +
                     $"Danina solidarnościowa: {soltax:C}\n" +
                     $"Obciążenia razem: {total:C}\n" +
                     $"Dochód netto: {net:C}";
             }
-        
-            else if(TaxTabs.SelectedItem == LumpSumTab)
-            {
 
+            else if (TaxTabs.SelectedItem == LumpSumTab)
+            {
+                LumpSumRate selectedRate = GetLumpSumRate();
+
+                ZusType selectedZus = ZusType.Duzy;
+                bool chorobowe = true;
+
+                if (RyczaltUlgaZUS.IsChecked == true)
+                {
+                    selectedZus = ZusType.UlgaStart;
+                }
+                else if (RyczaltPrefZUS.IsChecked == true)
+                {
+                    selectedZus = ZusType.Preferencyjny;
+                }
+                else if (RyczaltDuzyZUS.IsChecked == true)
+                {
+                    selectedZus = ZusType.Duzy;
+                }
+
+                if (rChor.IsChecked == true)
+                {
+                    chorobowe = true;
+                }
+                else
+                {
+                    chorobowe = false;
+                }
+
+                LumpSumCalculator calculator = new LumpSumCalculator();
+
+                decimal revenue = income;
+
+                LumpSumRate rate = GetLumpSumRate();
+                decimal tax = calculator.CalculateTax(revenue, rate);
+                decimal zus = ZusCalc.CalculateYearlyZUS(selectedZus, chorobowe);
+                decimal nfz = calculator.CalculateYearlyNFZ(revenue);
+                decimal total = tax + zus + nfz;
+                decimal net = income - total;
+
+                ResultLabel.Content =
+                    $"Podatek PIT: {tax:C}\n" +
+                    $"Roczny ZUS: {zus:C}\n" +
+                    $"Roczna składka zdrowotna: {nfz:C}\n" +
+                    $"Obciążenia razem: {total:C}\n" +
+                    $"Dochód netto: {net:C}";
             }
         }
-}
+    }
 }
