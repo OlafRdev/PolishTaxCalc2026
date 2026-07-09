@@ -38,6 +38,39 @@ namespace PolishTaxCalc2026
             return tax;
         }
 
+        public decimal CalculateMarriageTax(decimal income, decimal spouseIncome, ZusType zusType, bool chorobowe)
+        {
+            decimal zus = ZusCalc.CalculateYearlyZUS(zusType, chorobowe);
+
+            decimal myTaxBase = income - zus;
+
+            decimal totalIncome = myTaxBase + spouseIncome;
+
+            decimal halfIncome = totalIncome / 2;
+
+            decimal tax;
+
+            if (halfIncome <= 30000m)
+            {
+                tax = 0m;
+            }
+            else if (halfIncome <= 120000m)
+            {
+                tax = halfIncome * 0.12m - 3600m;
+            }
+            else
+            {
+                tax = 10800m + (halfIncome - 120000m) * 0.32m;
+            }
+
+            if (tax < 0)
+            {
+                tax = 0;
+            }
+
+            return Math.Round(tax * 2, 2);
+        }
+
         public decimal CalculateNFZ(decimal income, ZusType zusType, bool chorobowe)
         {
             decimal zus = ZusCalc.CalculateYearlyZUS(zusType, chorobowe);

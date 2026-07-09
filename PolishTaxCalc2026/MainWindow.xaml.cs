@@ -153,7 +153,27 @@ namespace PolishTaxCalc2026
 
                 ProgCalculator calculator = new ProgCalculator();
 
-                decimal tax = calculator.CalculateTax(income, selectedZus, chorobowe);
+                decimal tax;
+
+                decimal spouseIncome = 0m;
+
+                if (marriageRelief.IsChecked == true)
+                {
+                    tax = calculator.CalculateMarriageTax(
+                        income,
+                        spouseIncome,
+                        selectedZus,
+                        chorobowe
+                    );
+                }
+                else
+                {
+                    tax = calculator.CalculateTax(
+                        income,
+                        selectedZus,
+                        chorobowe
+                    );
+                }
 
                 int children = 0;
                 if (!int.TryParse(childrenInput.Text, out children))
@@ -167,6 +187,24 @@ namespace PolishTaxCalc2026
                     MessageBox.Show("Liczba dzieci nie może być ujemna.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
                     childrenInput.Focus();
                     return;
+                }
+                
+
+                if (marriageRelief.IsChecked == true)
+                {
+                    if (!decimal.TryParse(spouseIncomeInput.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out spouseIncome))
+                    {
+                        MessageBox.Show("Podaj poprawny dochód współmałżonka.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        spouseIncomeInput.Focus();
+                        return;
+                    }
+
+                    if (spouseIncome < 0)
+                    {
+                        MessageBox.Show("Dochód współmałżonka nie może być ujemny.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        spouseIncomeInput.Focus();
+                        return;
+                    }
                 }
 
                 ReliefCalculator reliefCalculator = new ReliefCalculator();
