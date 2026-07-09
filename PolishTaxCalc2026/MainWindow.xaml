@@ -64,20 +64,12 @@
                                     <Label Content="Ulgi podatkowe:" FontSize="20"/>
                                     <StackPanel Orientation="Horizontal">
                                         <Label Content="Ilość dzieci" FontSize="16"/>
-                                        <ComboBox Width="50" Margin="5" x:Name="childrenInput">
-                                            <ComboBoxItem Content="0"/>
-                                            <ComboBoxItem Content="1"/>
-                                            <ComboBoxItem Content="2"/>
-                                            <ComboBoxItem Content="3"/>
-                                            <ComboBoxItem Content="4"/>
-                                            <ComboBoxItem Content=">4"/>
-                                        </ComboBox>
+                                        <TextBox Width="50" Margin="5" Text="0" x:Name="childrenInput" FontSize="16"/>
                                     </StackPanel>
-                                    <CheckBox Content="Wspólne rozliczenie (małżeństwo)" FontSize="16" Margin="0,5"/>
-                                    <CheckBox Content="Ulga na internet" FontSize="16" Margin="0,5"/>
-                                    <CheckBox Content="Ulga dla młodych" FontSize="16" Margin="0,5"/>
-                                    <CheckBox Content="Ulga na powrót" FontSize="16" Margin="0,5"/>
-                                    <CheckBox Content="Odliczenie na OPP" FontSize="16" Margin="0,5"/>
+                                    <CheckBox Content="Wspólne rozliczenie (małżeństwo)" FontSize="16" Margin="0,5" x:Name="marriageRelief"/>
+                                    <CheckBox Content="Ulga na internet" FontSize="16" Margin="0,5" x:Name="internetRelief"/>
+                                    <CheckBox Content="Ulga dla młodych" FontSize="16" Margin="0,5" x:Name="youngRelief"/>
+                                    <CheckBox Content="Ulga na powrót" FontSize="16" Margin="0,5" x:Name="returnRelief"/>
                                     <Label Content="Wybierz ZUS:" FontSize="20"/>
                                     <Grid Grid.Row="3">
                                         <Grid.ColumnDefinitions>

@@ -118,6 +118,12 @@ namespace PolishTaxCalc2026
                 incomeInput.Focus();
                 return;
             }
+            if(income < 0)
+            {
+                MessageBox.Show("Dochód nie może być ujemny.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
+                incomeInput.Focus();
+                return;
+            }
             if (TaxTabs.SelectedItem == ProgTaxTab)
             {
                 ZusType selectedZus = ZusType.Duzy;
@@ -148,6 +154,31 @@ namespace PolishTaxCalc2026
                 ProgCalculator calculator = new ProgCalculator();
 
                 decimal tax = calculator.CalculateTax(income, selectedZus, chorobowe);
+
+                int children = 0;
+                if (!int.TryParse(childrenInput.Text, out children))
+                {
+                    MessageBox.Show("Podaj poprawną liczbę dzieci.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    childrenInput.Focus();
+                    return;
+                }
+                if (children < 0)
+                {
+                    MessageBox.Show("Liczba dzieci nie może być ujemna.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    childrenInput.Focus();
+                    return;
+                }
+
+                ReliefCalculator reliefCalculator = new ReliefCalculator();
+                decimal childrenRelief = reliefCalculator.CalcChildrenRelief(children);
+
+                tax -= childrenRelief;
+
+                if (tax < 0)
+                {
+                    tax = 0;
+                }
+
                 decimal zus = ZusCalc.CalculateYearlyZUS(selectedZus, chorobowe);
                 decimal nfz = calculator.CalculateYearlyNFZ(income, selectedZus, chorobowe);
                 decimal soltax = calculator.CalculateSolidarityTax(income, selectedZus, chorobowe);
@@ -209,8 +240,6 @@ namespace PolishTaxCalc2026
 
             else if (TaxTabs.SelectedItem == LumpSumTab)
             {
-                LumpSumRate selectedRate = GetLumpSumRate();
-
                 ZusType selectedZus = ZusType.Duzy;
                 bool chorobowe = true;
 
