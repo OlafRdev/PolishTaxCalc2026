@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PolishTaxCalc2026"
         mc:Ignorable="d"
-        Title="PolishTaxCalc2026" Height="900" Width="550">
+        Title="PolishTaxCalc2026" Height="900" Width="550"
+        RenderOptions.BitmapScalingMode="HighQuality">
     <Grid>
         <Menu>
             <MenuItem Header="Plik">
@@ -35,7 +36,7 @@
             <MenuItem Header="Pomoc">
                 <MenuItem Header="O programie">
                     <MenuItem.Icon>
-                        <Image Source="Resources/info.png" Width="16" Height="16" />
+                        <Image Source="Resources/about.png" Width="16" Height="16" />
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
