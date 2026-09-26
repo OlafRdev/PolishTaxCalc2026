@@ -36,5 +36,15 @@ namespace PolishTaxCalc2026
 
             return relief;
         }
+
+        public decimal CalcIKZE(decimal contribution)
+        {
+            return Math.Min(contribution, 16956m);
+        }
+
+        public decimal CalcReturnRelief(decimal revenue)
+        {
+            return Math.Min(revenue, 85528m);
+        }
     }
 }

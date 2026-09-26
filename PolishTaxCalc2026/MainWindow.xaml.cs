@@ -29,18 +29,40 @@ namespace PolishTaxCalc2026
 
         private void EditCut(object sender, RoutedEventArgs e)
         {
-            Clipboard.SetText(incomeInput.Text);
-            incomeInput.Text = "";
+            if (revenueInput.IsFocused)
+            {
+                Clipboard.SetText(revenueInput.Text);
+                revenueInput.Text = "";
+            }
+            else if (costsInput.IsFocused)
+            {
+                Clipboard.SetText(costsInput.Text);
+                costsInput.Text = "";
+            }
         }
 
         private void EditCopy(object sender, RoutedEventArgs e)
         {
-            Clipboard.SetText(incomeInput.Text);
+            if (revenueInput.IsFocused)
+            {
+                Clipboard.SetText(revenueInput.Text);
+            }
+            else if (costsInput.IsFocused)
+            {
+                Clipboard.SetText(costsInput.Text);
+            }
         }
 
         private void EditPaste(object sender, RoutedEventArgs e)
         {
-            incomeInput.Text = Clipboard.GetText();
+            if (revenueInput.IsFocused)
+            {
+                revenueInput.Text = Clipboard.GetText();
+            }
+            else if (costsInput.IsFocused)
+            {
+                costsInput.Text = Clipboard.GetText();
+            }
         }
 
         private LumpSumRate GetLumpSumRate()
@@ -95,16 +117,16 @@ namespace PolishTaxCalc2026
         {
             if (TaxTabs.SelectedItem == ProgTaxTab)
             {
-                MessageBox.Show("Skala podatkowa\n\nSkala podatkowa jest domyślną formą opodatkowania PIT.\nW Polsce skala podatkowa składa się z dwóch stawek, oraz kwoty wolnej, składki zdrowotnej w wysokości 9% i daniny solidarnościowej.\nPrzy takiej formie opodatkowania możliwe jest skorzystanie z różnego rodzaju ulg.", "Skala podatkowa", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Skala podatkowa\n\nSkala podatkowa jest domyślną formą opodatkowania PIT.\nW Polsce skala podatkowa składa się z dwóch stawek, oraz kwoty wolnej, składki zdrowotnej w wysokości 9% i daniny solidarnościowej.\n \nPrzy takiej formie opodatkowania możliwe jest skorzystanie z różnego rodzaju ulg.", "Skala podatkowa", MessageBoxButton.OK, MessageBoxImage.Information);
 
             }
             else if (TaxTabs.SelectedItem == FlatTaxTab)
             {
-                MessageBox.Show("Podatek liniowy\n\nPodatek liniowy jest formą opodatkowania PIT, w której obowiązuje jednolita stawka podatku w wysokości 19%.\nW przypadku tej formy opodatkowania nie ma kwoty wolnej od podatku, ani możliwości skorzystania z ulg.", "Podatek liniowy", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Podatek liniowy\n\nPodatek liniowy jest formą opodatkowania PIT, w której obowiązuje jednolita stawka podatku w wysokości 19%.\n \nW przypadku tej formy opodatkowania nie ma kwoty wolnej od podatku, ani możliwości skorzystania z ulg.", "Podatek liniowy", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             else if (TaxTabs.SelectedItem == LumpSumTab)
             {
-                MessageBox.Show("Ryczałt od przychodów ewidencjonowanych\n\nRyczałt od przychodów ewidencjonowanych jest formą opodatkowania PIT, w której obowiązuje zryczałtowana stawka podatku w wysokości zależnej od rodzaju prowadzonej działalności.\nW przypadku tej formy opodatkowania nie ma kwoty wolnej od podatku, ani możliwości skorzystania z ulg.", "Ryczałt od przychodów ewidencjonowanych", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Ryczałt od przychodów ewidencjonowanych\n\nRyczałt od przychodów ewidencjonowanych jest formą opodatkowania PIT, w której obowiązuje zryczałtowana stawka podatku w wysokości zależnej od rodzaju prowadzonej działalności.\n \nW przypadku tej formy opodatkowania nie ma kwoty wolnej od podatku, ani możliwości skorzystania z ulg.", "Ryczałt od przychodów ewidencjonowanych", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -112,18 +134,64 @@ namespace PolishTaxCalc2026
         {
             ZusCalculator ZusCalc = new ZusCalculator();
 
-            if (!decimal.TryParse(incomeInput.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out decimal income))
+            if (!decimal.TryParse(
+                revenueInput.Text,
+                NumberStyles.Number,
+                CultureInfo.CurrentCulture,
+                out decimal revenue))
             {
-                MessageBox.Show("Podaj poprawną liczbę.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
-                incomeInput.Focus();
+                MessageBox.Show(
+                    "Podaj poprawny przychód.",
+                    "Komunikat",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                revenueInput.Focus();
                 return;
             }
-            if(income < 0)
+
+            if (revenue < 0)
             {
-                MessageBox.Show("Dochód nie może być ujemny.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
-                incomeInput.Focus();
+                MessageBox.Show(
+                    "Przychód nie może być ujemny.",
+                    "Komunikat",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                revenueInput.Focus();
                 return;
             }
+
+            if (!decimal.TryParse(
+                costsInput.Text,
+                NumberStyles.Number,
+                CultureInfo.CurrentCulture,
+                out decimal costs))
+            {
+                MessageBox.Show(
+                    "Podaj poprawne koszty.",
+                    "Komunikat",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                costsInput.Focus();
+                return;
+            }
+
+            if (costs < 0)
+            {
+                MessageBox.Show(
+                    "Koszty nie mogą być ujemne.",
+                    "Komunikat",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                costsInput.Focus();
+                return;
+            }
+
+            decimal income = revenue - costs;
+
             if (TaxTabs.SelectedItem == ProgTaxTab)
             {
                 ZusType selectedZus = ZusType.Duzy;
@@ -154,6 +222,22 @@ namespace PolishTaxCalc2026
                 ProgCalculator calculator = new ProgCalculator();
                 ReliefCalculator reliefCalculator = new ReliefCalculator();
 
+                decimal returnRelief = 0m;
+
+                if (returnCheck.IsChecked == true)
+                {
+                    returnRelief = reliefCalculator.CalcReturnRelief(revenue);
+                }
+
+                decimal taxableRevenue = revenue - returnRelief;
+
+                income = taxableRevenue - costs;
+
+                if (income < 0)
+                {
+                    income = 0;
+                }
+
                 decimal internet = 0m;
 
                 if (internetCheck.IsChecked == true)
@@ -178,8 +262,55 @@ namespace PolishTaxCalc2026
                     }
                 }
 
+                decimal ikze = 0m;
+
+                if (ikzeCheck.IsChecked == true)
+                {
+                    if (!decimal.TryParse(
+                        ikzeInput.Text,
+                        NumberStyles.Number,
+                        CultureInfo.CurrentCulture,
+                        out ikze))
+                    {
+                        MessageBox.Show(
+                            "Podaj poprawną kwotę IKZE.",
+                            "Komunikat",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Warning);
+
+                        ikzeInput.Focus();
+                        return;
+                    }
+
+                    if (ikze < 0)
+                    {
+                        MessageBox.Show(
+                            "Wpłata na IKZE nie może być ujemna.",
+                            "Komunikat",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Warning);
+
+                        ikzeInput.Focus();
+                        return;
+                    }
+
+                    if (ikze > 16956m)
+                    {
+                        MessageBox.Show(
+                            "Maksymalna wpłata na IKZE dla osoby prowadzącej działalność gospodarczą w 2026 roku wynosi 16 956 zł.",
+                            "Komunikat",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Warning);
+
+                        ikzeInput.Focus();
+                        return;
+                    }
+                }
+
+                decimal ikzeRelief = reliefCalculator.CalcIKZE(ikze);
+
                 decimal internetRelief = internet;
-                decimal taxBase = income - internetRelief;
+                decimal taxBase = income - internetRelief - ikzeRelief;
 
                 if (taxBase < 0)
                 {
@@ -221,7 +352,7 @@ namespace PolishTaxCalc2026
                 decimal nfz = calculator.CalculateYearlyNFZ(income, selectedZus, chorobowe);
                 decimal soltax = calculator.CalculateSolidarityTax(income, selectedZus, chorobowe);
                 decimal total = tax + zus + nfz + soltax;
-                decimal net = income - total;
+                decimal net = revenue - costs - total;
 
                 ResultLabel.Content =
                     $"Podatek PIT: {tax:C}\n" +
@@ -265,7 +396,7 @@ namespace PolishTaxCalc2026
                 decimal nfz = calculator.CalculateYearlyNFZ(income, selectedZus, chorobowe);
                 decimal soltax = calculator.CalculateSolidarityTax(income, selectedZus, chorobowe);
                 decimal total = tax + zus + nfz + soltax;
-                decimal net = income - total;
+                decimal net = revenue - total;
 
                 ResultLabel.Content =
                     $"Podatek PIT: {tax:C}\n" +
@@ -305,14 +436,13 @@ namespace PolishTaxCalc2026
 
                 LumpSumCalculator calculator = new LumpSumCalculator();
 
-                decimal revenue = income;
 
                 LumpSumRate rate = GetLumpSumRate();
                 decimal tax = calculator.CalculateTax(revenue, rate);
                 decimal zus = ZusCalc.CalculateYearlyZUS(selectedZus, chorobowe);
                 decimal nfz = calculator.CalculateYearlyNFZ(revenue);
                 decimal total = tax + zus + nfz;
-                decimal net = income - total;
+                decimal net = revenue - total;
 
                 ResultLabel.Content =
                     $"Podatek PIT: {tax:C}\n" +

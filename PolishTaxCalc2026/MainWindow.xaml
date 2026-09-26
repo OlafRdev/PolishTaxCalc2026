@@ -49,8 +49,14 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <Label Grid.Row="0" Content="Podaj roczny dochód" HorizontalAlignment="Center" FontSize="24"/>
-            <TextBox Grid.Row="1" HorizontalAlignment="Center" Margin="0,10,0,20" TextWrapping="Wrap" Width="250" FontSize="20" x:Name="incomeInput"/>
+            <Label Grid.Row="0" Content="Podaj roczny przychód" HorizontalAlignment="Center" FontSize="24"/>
+
+            <StackPanel Grid.Row="1" HorizontalAlignment="Center" Margin="0,10,0,20">
+                <Label Content="Przychód" FontSize="16"/>
+                <TextBox x:Name="revenueInput" Width="250" FontSize="20"/>
+                <Label Content="Koszty uzyskania przychodu" FontSize="16" Margin="0,5,0,0"/>
+                <TextBox x:Name="costsInput" Width="250" FontSize="20"/>
+            </StackPanel>
             <Grid Grid.Row="2">
                 <TabControl x:Name="TaxTabs">
                     <TabItem Header="Skala podatkowa" x:Name="ProgTaxTab">
@@ -68,10 +74,13 @@
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,5">
                                         <CheckBox Content="Ulga na internet " FontSize="16" Margin="0,5" x:Name="internetCheck"/>
-                                        <TextBox x:Name="internetInput" FontSize="16"  Width="50" ToolTip="Dochód współmałżonka"/>
+                                        <TextBox x:Name="internetInput" FontSize="16"  Width="50" ToolTip="Wysokość ulgi"/>
                                     </StackPanel>
-                                    <CheckBox Content="Ulga dla młodych" FontSize="16" Margin="0,5" x:Name="youngRelief"/>
-                                    <CheckBox Content="Ulga na powrót" FontSize="16" Margin="0,5" x:Name="returnRelief"/>
+                                    <CheckBox Content="Ulga na powrót" FontSize="16" Margin="0,5" x:Name="returnCheck"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,5">
+                                        <CheckBox Content="IKZE" FontSize="16" Margin="0,5" x:Name="ikzeCheck"/>
+                                        <TextBox x:Name="ikzeInput" FontSize="16" Width="100" Margin="5" ToolTip="Wpłata na IKZE"/>
+                                    </StackPanel>
                                     <Label Content="Wybierz ZUS:" FontSize="20"/>
                                     <Grid Grid.Row="3">
                                         <Grid.ColumnDefinitions>
