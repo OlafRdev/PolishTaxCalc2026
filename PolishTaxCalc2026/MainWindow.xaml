@@ -6,7 +6,8 @@
         xmlns:local="clr-namespace:PolishTaxCalc2026"
         mc:Ignorable="d"
         Title="PolishTaxCalc2026" Height="900" Width="550"
-        RenderOptions.BitmapScalingMode="HighQuality">
+        RenderOptions.BitmapScalingMode="HighQuality"
+        Icon="/Resources/icon.ico">
     <Grid>
         <Menu>
             <MenuItem Header="Plik">
