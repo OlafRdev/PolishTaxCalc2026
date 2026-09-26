@@ -9,7 +9,6 @@ namespace PolishTaxCalc2026
     public enum TaxReliefs
     {
         Internet,
-        Children,
         Return,
         Young,
         OPP

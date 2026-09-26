@@ -152,28 +152,47 @@ namespace PolishTaxCalc2026
                 }
 
                 ProgCalculator calculator = new ProgCalculator();
+                ReliefCalculator reliefCalculator = new ReliefCalculator();
+
+                decimal internet = 0m;
+
+                if (internetCheck.IsChecked == true)
+                {
+                    if (!decimal.TryParse(internetInput.Text,NumberStyles.Number,CultureInfo.CurrentCulture,out internet))
+                    {
+                        MessageBox.Show("Podaj poprawną liczbę.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        internetInput.Focus();
+                        return;
+                    }
+                    if (internet > 760)
+                    {
+                        MessageBox.Show("Maksymalna ulga na internet to 760zł.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        internetInput.Focus();
+                        return;
+                    }
+                    if (internet < 0)
+                    {
+                        MessageBox.Show("Ulga nie może być podana jako ujemna.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        internetInput.Focus();
+                        return;
+                    }
+                }
+
+                decimal internetRelief = internet;
+                decimal taxBase = income - internetRelief;
+
+                if (taxBase < 0)
+                {
+                    taxBase = 0;
+                }
 
                 decimal tax;
 
-                decimal spouseIncome = 0m;
-
-                if (marriageRelief.IsChecked == true)
-                {
-                    tax = calculator.CalculateMarriageTax(
-                        income,
-                        spouseIncome,
-                        selectedZus,
-                        chorobowe
-                    );
-                }
-                else
-                {
                     tax = calculator.CalculateTax(
-                        income,
+                        taxBase,
                         selectedZus,
                         chorobowe
                     );
-                }
 
                 int children = 0;
                 if (!int.TryParse(childrenInput.Text, out children))
@@ -188,28 +207,9 @@ namespace PolishTaxCalc2026
                     childrenInput.Focus();
                     return;
                 }
-                
 
-                if (marriageRelief.IsChecked == true)
-                {
-                    if (!decimal.TryParse(spouseIncomeInput.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out spouseIncome))
-                    {
-                        MessageBox.Show("Podaj poprawny dochód współmałżonka.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
-                        spouseIncomeInput.Focus();
-                        return;
-                    }
-
-                    if (spouseIncome < 0)
-                    {
-                        MessageBox.Show("Dochód współmałżonka nie może być ujemny.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
-                        spouseIncomeInput.Focus();
-                        return;
-                    }
-                }
-
-                ReliefCalculator reliefCalculator = new ReliefCalculator();
                 decimal childrenRelief = reliefCalculator.CalcChildrenRelief(children);
-
+                
                 tax -= childrenRelief;
 
                 if (tax < 0)
