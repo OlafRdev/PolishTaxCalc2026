@@ -1,0 +1,19 @@
+﻿<Window x:Class="PolishTaxCalc2026.About"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PolishTaxCalc2026"
+        mc:Ignorable="d"
+        Title="O programie" Height="350" Width="550"
+        Icon="/Resources/about.png"
+        Background="#F0F0F0">
+    <Viewbox Stretch="Uniform">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Image Source="/Resources/icon.ico" Height="150" Width="150"/>
+            <TextBlock Text="PolishTaxCalculator 2026" FontSize="30" FontWeight="Bold" />
+            <TextBlock Text="OlafRdev, Wrzesień 2026" FontSize="20" TextAlignment="Center"/>
+            <Button Content="OK" Width="50" Margin="0,20,0,20" Click="OK_Click"/>
+        </StackPanel>
+    </Viewbox>
+</Window>

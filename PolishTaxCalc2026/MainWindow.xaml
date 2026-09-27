@@ -35,7 +35,7 @@
                 </MenuItem>
             </MenuItem>
             <MenuItem Header="Pomoc">
-                <MenuItem Header="O programie">
+                <MenuItem Header="O programie" Click="HelpAbout">
                     <MenuItem.Icon>
                         <Image Source="Resources/about.png" Width="16" Height="16" />
                     </MenuItem.Icon>

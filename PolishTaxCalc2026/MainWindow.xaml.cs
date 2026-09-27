@@ -65,6 +65,12 @@ namespace PolishTaxCalc2026
             }
         }
 
+        private void HelpAbout(object sender, RoutedEventArgs e)
+        {
+            About aboutWindow = new About();
+            aboutWindow.ShowDialog();
+        }
+
         private LumpSumRate GetLumpSumRate()
         {
             if (rate2.IsChecked == true)
