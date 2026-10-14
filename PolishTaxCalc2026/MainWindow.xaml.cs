@@ -140,190 +140,224 @@ namespace PolishTaxCalc2026
         {
             ZusCalculator ZusCalc = new ZusCalculator();
 
-            if (!decimal.TryParse(
+            if(TaxType.SelectedItem == UOPtab)
+            {
+                if (!decimal.TryParse(
+            incomeInput.Text,
+            NumberStyles.Number,
+            CultureInfo.CurrentCulture,
+            out decimal income))
+                {
+                    MessageBox.Show(
+                        "Podaj poprawne roczne wynagrodzenie brutto.",
+                        "Komunikat",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+
+                    incomeInput.Focus();
+                    return;
+                }
+
+                if (income < 0)
+                {
+                    MessageBox.Show(
+                        "Wynagrodzenie brutto nie może być ujemne.",
+                        "Komunikat",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+
+                    incomeInput.Focus();
+                    return;
+                }
+
+                return;
+            }
+            else if(TaxType.SelectedItem == JDGtab)
+            {
+                if (!decimal.TryParse(
                 revenueInput.Text,
                 NumberStyles.Number,
                 CultureInfo.CurrentCulture,
                 out decimal revenue))
-            {
-                MessageBox.Show(
-                    "Podaj poprawny przychód.",
-                    "Komunikat",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
-
-                revenueInput.Focus();
-                return;
-            }
-
-            if (revenue < 0)
-            {
-                MessageBox.Show(
-                    "Przychód nie może być ujemny.",
-                    "Komunikat",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
-
-                revenueInput.Focus();
-                return;
-            }
-
-            if (!decimal.TryParse(
-                costsInput.Text,
-                NumberStyles.Number,
-                CultureInfo.CurrentCulture,
-                out decimal costs))
-            {
-                MessageBox.Show(
-                    "Podaj poprawne koszty.",
-                    "Komunikat",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
-
-                costsInput.Focus();
-                return;
-            }
-
-            if (costs < 0)
-            {
-                MessageBox.Show(
-                    "Koszty nie mogą być ujemne.",
-                    "Komunikat",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
-
-                costsInput.Focus();
-                return;
-            }
-
-            decimal income = revenue - costs;
-
-            if (TaxTabs.SelectedItem == ProgTaxTab)
-            {
-                ZusType selectedZus = ZusType.Duzy;
-                bool chorobowe = true;
-
-                if (progUlgaZUS.IsChecked == true)
                 {
-                    selectedZus = ZusType.UlgaStart;
-                }
-                else if (progPrefZUS.IsChecked == true)
-                {
-                    selectedZus = ZusType.Preferencyjny;
-                }
-                else if (progDuzyZUS.IsChecked == true)
-                {
-                    selectedZus = ZusType.Duzy;
+                    MessageBox.Show(
+                        "Podaj poprawny przychód.",
+                        "Komunikat",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+
+                    revenueInput.Focus();
+                    return;
                 }
 
-                if (pChor.IsChecked == true)
+                if (revenue < 0)
                 {
-                    chorobowe = true;
-                }
-                else
-                {
-                    chorobowe = false;
-                }
+                    MessageBox.Show(
+                        "Przychód nie może być ujemny.",
+                        "Komunikat",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
 
-                ProgCalculator calculator = new ProgCalculator();
-                ReliefCalculator reliefCalculator = new ReliefCalculator();
-
-                decimal returnRelief = 0m;
-
-                if (returnCheck.IsChecked == true)
-                {
-                    returnRelief = reliefCalculator.CalcReturnRelief(revenue);
+                    revenueInput.Focus();
+                    return;
                 }
 
-                decimal taxableRevenue = revenue - returnRelief;
-
-                income = taxableRevenue - costs;
-
-                if (income < 0)
+                if (!decimal.TryParse(
+                    costsInput.Text,
+                    NumberStyles.Number,
+                    CultureInfo.CurrentCulture,
+                    out decimal costs))
                 {
-                    income = 0;
+                    MessageBox.Show(
+                        "Podaj poprawne koszty.",
+                        "Komunikat",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+
+                    costsInput.Focus();
+                    return;
                 }
 
-                decimal internet = 0m;
-
-                if (internetCheck.IsChecked == true)
+                if (costs < 0)
                 {
-                    if (!decimal.TryParse(internetInput.Text,NumberStyles.Number,CultureInfo.CurrentCulture,out internet))
+                    MessageBox.Show(
+                        "Koszty nie mogą być ujemne.",
+                        "Komunikat",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+
+                    costsInput.Focus();
+                    return;
+                }
+
+                decimal income = revenue - costs;
+
+                if (TaxTabs.SelectedItem == ProgTaxTab)
+                {
+                    ZusType selectedZus = ZusType.Duzy;
+                    bool chorobowe = true;
+
+                    if (progUlgaZUS.IsChecked == true)
                     {
-                        MessageBox.Show("Podaj poprawną liczbę.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
-                        internetInput.Focus();
-                        return;
+                        selectedZus = ZusType.UlgaStart;
                     }
-                    if (internet > 760)
+                    else if (progPrefZUS.IsChecked == true)
                     {
-                        MessageBox.Show("Maksymalna ulga na internet to 760zł.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
-                        internetInput.Focus();
-                        return;
+                        selectedZus = ZusType.Preferencyjny;
                     }
-                    if (internet < 0)
+                    else if (progDuzyZUS.IsChecked == true)
                     {
-                        MessageBox.Show("Ulga nie może być podana jako ujemna.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
-                        internetInput.Focus();
-                        return;
-                    }
-                }
-
-                decimal ikze = 0m;
-
-                if (ikzeCheck.IsChecked == true)
-                {
-                    if (!decimal.TryParse(
-                        ikzeInput.Text,
-                        NumberStyles.Number,
-                        CultureInfo.CurrentCulture,
-                        out ikze))
-                    {
-                        MessageBox.Show(
-                            "Podaj poprawną kwotę IKZE.",
-                            "Komunikat",
-                            MessageBoxButton.OK,
-                            MessageBoxImage.Warning);
-
-                        ikzeInput.Focus();
-                        return;
+                        selectedZus = ZusType.Duzy;
                     }
 
-                    if (ikze < 0)
+                    if (pChor.IsChecked == true)
                     {
-                        MessageBox.Show(
-                            "Wpłata na IKZE nie może być ujemna.",
-                            "Komunikat",
-                            MessageBoxButton.OK,
-                            MessageBoxImage.Warning);
-
-                        ikzeInput.Focus();
-                        return;
+                        chorobowe = true;
+                    }
+                    else
+                    {
+                        chorobowe = false;
                     }
 
-                    if (ikze > 16956m)
+                    ProgCalculator calculator = new ProgCalculator();
+                    ReliefCalculator reliefCalculator = new ReliefCalculator();
+
+                    decimal returnRelief = 0m;
+
+                    if (JDGreturnCheck.IsChecked == true)
                     {
-                        MessageBox.Show(
-                            "Maksymalna wpłata na IKZE dla osoby prowadzącej działalność gospodarczą w 2026 roku wynosi 16 956 zł.",
-                            "Komunikat",
-                            MessageBoxButton.OK,
-                            MessageBoxImage.Warning);
-
-                        ikzeInput.Focus();
-                        return;
+                        returnRelief = reliefCalculator.CalcReturnRelief(revenue);
                     }
-                }
 
-                decimal ikzeRelief = reliefCalculator.CalcIKZE(ikze);
+                    decimal taxableRevenue = revenue - returnRelief;
 
-                decimal internetRelief = internet;
-                decimal taxBase = income - internetRelief - ikzeRelief;
+                    income = taxableRevenue - costs;
 
-                if (taxBase < 0)
-                {
-                    taxBase = 0;
-                }
+                    if (income < 0)
+                    {
+                        income = 0;
+                    }
 
-                decimal tax;
+                    decimal internet = 0m;
+
+                    if (JDGinternetCheck.IsChecked == true)
+                    {
+                        if (!decimal.TryParse(JDGinternetInput.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out internet))
+                        {
+                            MessageBox.Show("Podaj poprawną liczbę.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
+                            JDGinternetInput.Focus();
+                            return;
+                        }
+                        if (internet > 760)
+                        {
+                            MessageBox.Show("Maksymalna ulga na internet to 760zł.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
+                            JDGinternetInput.Focus();
+                            return;
+                        }
+                        if (internet < 0)
+                        {
+                            MessageBox.Show("Ulga nie może być podana jako ujemna.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
+                            JDGinternetInput.Focus();
+                            return;
+                        }
+                    }
+
+                    decimal ikze = 0m;
+
+                    if (JDGikzeCheck.IsChecked == true)
+                    {
+                        if (!decimal.TryParse(
+                            JDGikzeInput.Text,
+                            NumberStyles.Number,
+                            CultureInfo.CurrentCulture,
+                            out ikze))
+                        {
+                            MessageBox.Show(
+                                "Podaj poprawną kwotę IKZE.",
+                                "Komunikat",
+                                MessageBoxButton.OK,
+                                MessageBoxImage.Warning);
+
+                            JDGikzeInput.Focus();
+                            return;
+                        }
+
+                        if (ikze < 0)
+                        {
+                            MessageBox.Show(
+                                "Wpłata na IKZE nie może być ujemna.",
+                                "Komunikat",
+                                MessageBoxButton.OK,
+                                MessageBoxImage.Warning);
+
+                            JDGikzeInput.Focus();
+                            return;
+                        }
+
+                        if (ikze > 16956m)
+                        {
+                            MessageBox.Show(
+                                "Maksymalna wpłata na IKZE dla osoby prowadzącej działalność gospodarczą w 2026 roku wynosi 16 956 zł.",
+                                "Komunikat",
+                                MessageBoxButton.OK,
+                                MessageBoxImage.Warning);
+
+                            JDGikzeInput.Focus();
+                            return;
+                        }
+                    }
+
+                    decimal ikzeRelief = reliefCalculator.CalcIKZE(ikze);
+
+                    decimal internetRelief = internet;
+                    decimal taxBase = income - internetRelief - ikzeRelief;
+
+                    if (taxBase < 0)
+                    {
+                        taxBase = 0;
+                    }
+
+                    decimal tax;
 
                     tax = calculator.CalculateTax(
                         taxBase,
@@ -331,132 +365,134 @@ namespace PolishTaxCalc2026
                         chorobowe
                     );
 
-                int children = 0;
-                if (!int.TryParse(childrenInput.Text, out children))
-                {
-                    MessageBox.Show("Podaj poprawną liczbę dzieci.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    childrenInput.Focus();
-                    return;
+                    int children = 0;
+                    if (!int.TryParse(JDGchildrenInput.Text, out children))
+                    {
+                        MessageBox.Show("Podaj poprawną liczbę dzieci.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        JDGchildrenInput.Focus();
+                        return;
+                    }
+                    if (children < 0)
+                    {
+                        MessageBox.Show("Liczba dzieci nie może być ujemna.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        JDGchildrenInput.Focus();
+                        return;
+                    }
+
+                    decimal childrenRelief = reliefCalculator.CalcChildrenRelief(children);
+
+                    tax -= childrenRelief;
+
+                    if (tax < 0)
+                    {
+                        tax = 0;
+                    }
+
+                    decimal zus = ZusCalc.CalculateYearlyZUS(selectedZus, chorobowe);
+                    decimal nfz = calculator.CalculateYearlyNFZ(income, selectedZus, chorobowe);
+                    decimal soltax = calculator.CalculateSolidarityTax(income, selectedZus, chorobowe);
+                    decimal total = tax + zus + nfz + soltax;
+                    decimal net = revenue - costs - total;
+
+                    ResultLabel.Content =
+                        $"Podatek PIT: {tax:C}\n" +
+                        $"Roczny ZUS: {zus:C}\n" +
+                        $"Roczna składka zdrowotna: {nfz:C}\n" +
+                        $"Danina solidarnościowa: {soltax:C}\n" +
+                        $"Obciążenia razem: {total:C}\n" +
+                        $"Dochód netto: {net:C}";
                 }
-                if (children < 0)
+                else if (TaxTabs.SelectedItem == FlatTaxTab)
                 {
-                    MessageBox.Show("Liczba dzieci nie może być ujemna.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    childrenInput.Focus();
-                    return;
+                    ZusType selectedZus = ZusType.Duzy;
+                    bool chorobowe = true;
+
+                    if (flatUlgaZUS.IsChecked == true)
+                    {
+                        selectedZus = ZusType.UlgaStart;
+                    }
+                    else if (flatPrefZUS.IsChecked == true)
+                    {
+                        selectedZus = ZusType.Preferencyjny;
+                    }
+                    else if (flatDuzyZUS.IsChecked == true)
+                    {
+                        selectedZus = ZusType.Duzy;
+                    }
+
+                    if (fChor.IsChecked == true)
+                    {
+                        chorobowe = true;
+                    }
+                    else
+                    {
+                        chorobowe = false;
+                    }
+
+                    FlatCalculator calculator = new FlatCalculator();
+
+                    decimal tax = calculator.CalculateTax(income, selectedZus, chorobowe);
+                    decimal zus = ZusCalc.CalculateYearlyZUS(selectedZus, chorobowe);
+                    decimal nfz = calculator.CalculateYearlyNFZ(income, selectedZus, chorobowe);
+                    decimal soltax = calculator.CalculateSolidarityTax(income, selectedZus, chorobowe);
+                    decimal total = tax + zus + nfz + soltax;
+                    decimal net = revenue - total;
+
+                    ResultLabel.Content =
+                        $"Podatek PIT: {tax:C}\n" +
+                        $"Roczny ZUS: {zus:C}\n" +
+                        $"Roczna składka zdrowotna: {nfz:C}\n" +
+                        $"Danina solidarnościowa: {soltax:C}\n" +
+                        $"Obciążenia razem: {total:C}\n" +
+                        $"Dochód netto: {net:C}";
                 }
 
-                decimal childrenRelief = reliefCalculator.CalcChildrenRelief(children);
-                
-                tax -= childrenRelief;
-
-                if (tax < 0)
+                else if (TaxTabs.SelectedItem == LumpSumTab)
                 {
-                    tax = 0;
+                    ZusType selectedZus = ZusType.Duzy;
+                    bool chorobowe = true;
+
+                    if (RyczaltUlgaZUS.IsChecked == true)
+                    {
+                        selectedZus = ZusType.UlgaStart;
+                    }
+                    else if (RyczaltPrefZUS.IsChecked == true)
+                    {
+                        selectedZus = ZusType.Preferencyjny;
+                    }
+                    else if (RyczaltDuzyZUS.IsChecked == true)
+                    {
+                        selectedZus = ZusType.Duzy;
+                    }
+
+                    if (rChor.IsChecked == true)
+                    {
+                        chorobowe = true;
+                    }
+                    else
+                    {
+                        chorobowe = false;
+                    }
+
+                    LumpSumCalculator calculator = new LumpSumCalculator();
+
+
+                    LumpSumRate rate = GetLumpSumRate();
+                    decimal tax = calculator.CalculateTax(revenue, rate);
+                    decimal zus = ZusCalc.CalculateYearlyZUS(selectedZus, chorobowe);
+                    decimal nfz = calculator.CalculateYearlyNFZ(revenue);
+                    decimal total = tax + zus + nfz;
+                    decimal net = revenue - total;
+
+                    ResultLabel.Content =
+                        $"Podatek PIT: {tax:C}\n" +
+                        $"Roczny ZUS: {zus:C}\n" +
+                        $"Roczna składka zdrowotna: {nfz:C}\n" +
+                        $"Obciążenia razem: {total:C}\n" +
+                        $"Dochód netto: {net:C}";
                 }
-
-                decimal zus = ZusCalc.CalculateYearlyZUS(selectedZus, chorobowe);
-                decimal nfz = calculator.CalculateYearlyNFZ(income, selectedZus, chorobowe);
-                decimal soltax = calculator.CalculateSolidarityTax(income, selectedZus, chorobowe);
-                decimal total = tax + zus + nfz + soltax;
-                decimal net = revenue - costs - total;
-
-                ResultLabel.Content =
-                    $"Podatek PIT: {tax:C}\n" +
-                    $"Roczny ZUS: {zus:C}\n" +
-                    $"Roczna składka zdrowotna: {nfz:C}\n" +
-                    $"Danina solidarnościowa: {soltax:C}\n" +
-                    $"Obciążenia razem: {total:C}\n" +
-                    $"Dochód netto: {net:C}";
             }
-            else if (TaxTabs.SelectedItem == FlatTaxTab)
-            {
-                ZusType selectedZus = ZusType.Duzy;
-                bool chorobowe = true;
-
-                if (flatUlgaZUS.IsChecked == true)
-                {
-                    selectedZus = ZusType.UlgaStart;
-                }
-                else if (flatPrefZUS.IsChecked == true)
-                {
-                    selectedZus = ZusType.Preferencyjny;
-                }
-                else if (flatDuzyZUS.IsChecked == true)
-                {
-                    selectedZus = ZusType.Duzy;
-                }
-
-                if (fChor.IsChecked == true)
-                {
-                    chorobowe = true;
-                }
-                else
-                {
-                    chorobowe = false;
-                }
-
-                FlatCalculator calculator = new FlatCalculator();
-
-                decimal tax = calculator.CalculateTax(income, selectedZus, chorobowe);
-                decimal zus = ZusCalc.CalculateYearlyZUS(selectedZus, chorobowe);
-                decimal nfz = calculator.CalculateYearlyNFZ(income, selectedZus, chorobowe);
-                decimal soltax = calculator.CalculateSolidarityTax(income, selectedZus, chorobowe);
-                decimal total = tax + zus + nfz + soltax;
-                decimal net = revenue - total;
-
-                ResultLabel.Content =
-                    $"Podatek PIT: {tax:C}\n" +
-                    $"Roczny ZUS: {zus:C}\n" +
-                    $"Roczna składka zdrowotna: {nfz:C}\n" +
-                    $"Danina solidarnościowa: {soltax:C}\n" +
-                    $"Obciążenia razem: {total:C}\n" +
-                    $"Dochód netto: {net:C}";
-            }
-
-            else if (TaxTabs.SelectedItem == LumpSumTab)
-            {
-                ZusType selectedZus = ZusType.Duzy;
-                bool chorobowe = true;
-
-                if (RyczaltUlgaZUS.IsChecked == true)
-                {
-                    selectedZus = ZusType.UlgaStart;
-                }
-                else if (RyczaltPrefZUS.IsChecked == true)
-                {
-                    selectedZus = ZusType.Preferencyjny;
-                }
-                else if (RyczaltDuzyZUS.IsChecked == true)
-                {
-                    selectedZus = ZusType.Duzy;
-                }
-
-                if (rChor.IsChecked == true)
-                {
-                    chorobowe = true;
-                }
-                else
-                {
-                    chorobowe = false;
-                }
-
-                LumpSumCalculator calculator = new LumpSumCalculator();
-
-
-                LumpSumRate rate = GetLumpSumRate();
-                decimal tax = calculator.CalculateTax(revenue, rate);
-                decimal zus = ZusCalc.CalculateYearlyZUS(selectedZus, chorobowe);
-                decimal nfz = calculator.CalculateYearlyNFZ(revenue);
-                decimal total = tax + zus + nfz;
-                decimal net = revenue - total;
-
-                ResultLabel.Content =
-                    $"Podatek PIT: {tax:C}\n" +
-                    $"Roczny ZUS: {zus:C}\n" +
-                    $"Roczna składka zdrowotna: {nfz:C}\n" +
-                    $"Obciążenia razem: {total:C}\n" +
-                    $"Dochód netto: {net:C}";
-            }
+            
         }
     }
 }
