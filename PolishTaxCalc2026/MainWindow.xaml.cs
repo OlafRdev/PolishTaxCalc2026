@@ -170,7 +170,27 @@ namespace PolishTaxCalc2026
                     return;
                 }
 
-                return;
+
+                UopCalculator calculator = new UopCalculator();
+
+                decimal zus = calculator.CalculateSocialContributions(income);
+
+                decimal nfz = calculator.CalculateHealthContribution(income, zus);
+
+                decimal tax = calculator.CalculateTax(income, zus);
+
+                decimal soltax = calculator.CalculateSolidarityTax(income, zus);
+
+                decimal total = zus + nfz + tax + soltax;
+                decimal net = income - total;
+
+                ResultLabel.Content =
+                    $"Roczny PIT: {tax:C}\n" +
+                    $"Roczny ZUS: {zus:C}\n" +
+                    $"Roczna składka zdrowotna: {nfz:C}\n" +
+                    $"Danina solidarnościowa: {soltax:C}\n" +
+                    $"Obciążenia razem: {total:C}\n" +
+                    $"Wynagrodzenie netto: {net:C}";
             }
             else if(TaxType.SelectedItem == JDGtab)
             {

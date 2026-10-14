@@ -12,7 +12,8 @@
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
             <Image Source="/Resources/icon.ico" Height="150" Width="150"/>
             <TextBlock Text="PolishTaxCalculator 2026" FontSize="30" FontWeight="Bold" />
-            <TextBlock Text="OlafRdev, Wrzesień 2026" FontSize="20" TextAlignment="Center"/>
+            <TextBlock Text="OlafRdev, Październik 2026" FontSize="20" TextAlignment="Center"/>
+            <TextBlock Text="Icons by Icons8" FontSize="16" TextAlignment="Center"/>
             <Button Content="OK" Width="50" Margin="0,20,0,20" Click="OK_Click"/>
         </StackPanel>
     </Viewbox>

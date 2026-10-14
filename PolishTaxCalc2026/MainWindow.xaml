@@ -6,6 +6,7 @@
         xmlns:local="clr-namespace:PolishTaxCalc2026"
         mc:Ignorable="d"
         Title="PolishTaxCalc2026" Height="900" Width="550"
+        MinHeight="800" MinWidth="500" 
         RenderOptions.BitmapScalingMode="HighQuality"
         Icon="/Resources/icon.ico">
     <Grid>
@@ -59,9 +60,9 @@
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
 
-                            <Label Grid.Row="0" Content="Roczne wynagrodzenie brutto" HorizontalAlignment="Center" FontSize="24"/>
+                            <Label Grid.Row="0" Content="Podaj wynagrodzenie roczne" HorizontalAlignment="Center" FontSize="24"/>
                             <StackPanel Grid.Row="1" Margin="20" HorizontalAlignment="Center">
-                                <Label Content="Dochód" FontSize="16"/>
+                                <Label Content="Wynagrodzenie roczne(brutto)" FontSize="16"/>
                                 <TextBox x:Name="incomeInput" Width="250" FontSize="20"/>
                             </StackPanel>
                             <Grid Grid.Row="2" Background="#FFE5E5E5">
@@ -94,18 +95,14 @@
                     </TabItem>
                     <TabItem Header="JDG" x:Name="JDGtab" ToolTip="Jednoosobowa Działalność Gospodarcza">
                         <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="4*"/>
-                                <ColumnDefinition Width="117*"/>
-                            </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
+                            <Label Grid.Row="0" Content="Podaj roczny przychód" HorizontalAlignment="Center" FontSize="24" Margin="0,10,0,0"/>
 
-                            <Label Grid.Row="0" Content="Podaj roczny przychód" HorizontalAlignment="Left" FontSize="24" Grid.Column="1" Margin="101,0,0,160" Grid.RowSpan="2"/>
-                            <StackPanel Grid.Row="1" Margin="101,20,0,20" HorizontalAlignment="Left" Grid.Column="1">
+                            <StackPanel Grid.Row="1" Margin="20,5,20,15" HorizontalAlignment="Center">
                                 <Label Content="Przychód" FontSize="16"/>
                                 <TextBox x:Name="revenueInput" Width="250" FontSize="20"/>
                                 <Label Content="Koszty uzyskania przychodu" FontSize="16"/>
