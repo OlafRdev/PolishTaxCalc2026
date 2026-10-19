@@ -19,9 +19,12 @@ namespace PolishTaxCalc2026
     /// </summary>
     public partial class About : Window
     {
+        string[] miesiace = { "", "Styczeń", "Luty", "Marzec", "Kwiecień", "Maj", "Czerwiec", "Lipiec", "Sierpień", "Wrzesień", "Październik", "Listopad", "Grudzień" };
+        int rok = 2026;
         public About()
         {
             InitializeComponent();
+            Date.Text = $"OlafRdev, {miesiace[10]} {rok}";
         }
 
         private void OK_Click(object sender, RoutedEventArgs e)
