@@ -37,14 +37,20 @@ namespace PolishTaxCalc2026
             return relief;
         }
 
-        public decimal CalcIKZE(decimal contribution)
+        public decimal CalcIKZE(decimal contribution, bool isJDG)
         {
-            return Math.Min(contribution, 16956m);
+            decimal limit = isJDG ? 16956m : 11304m;
+            return Math.Min(contribution, limit);
+        }
+
+        public decimal CalcYouthExemption(decimal revenue)
+        {
+            return Math.Min(Math.Max(revenue, 0m), 85528m);
         }
 
         public decimal CalcReturnRelief(decimal revenue)
         {
-            return Math.Min(revenue, 85528m);
+            return CalcYouthExemption(revenue);
         }
     }
 }

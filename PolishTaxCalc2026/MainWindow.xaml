@@ -75,15 +75,14 @@
                                         </StackPanel>
                                         <CheckBox Content="Ulga dla młodych" FontSize="16" Margin="0,5" x:Name="UOPyouthCheck"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,5">
-                                        <CheckBox Content="Ulga na internet " FontSize="16" Margin="0,5"/>
+                                        <CheckBox Content="Ulga na internet " FontSize="16" Margin="0,5" x:Name="UOPinternetCheck"/>
                                         <TextBox  FontSize="16"  Width="50" ToolTip="Wysokość ulgi" x:Name="UOPinternetInput"/>
                                     </StackPanel>
                                         <StackPanel Orientation="Horizontal" Margin="0,5">
-                                            <CheckBox Content="Ulga termomodernizacyjna " FontSize="16" Margin="0,5"/>
+                                            <CheckBox Content="Ulga termomodernizacyjna " FontSize="16" Margin="0,5" x:Name="UOPtermoCheck"/>
                                             <TextBox  FontSize="16"  Width="50" ToolTip="Wysokość ulgi" x:Name="UOPtermoInput"/>
                                         </StackPanel>
                                         <CheckBox Content="Ulga na powrót" FontSize="16" Margin="0,5" x:Name="UOPreturnCheck"/>
-                                        <CheckBox Content="Ulga OPP" FontSize="16" Margin="0,5" x:Name="UOPoppCheck"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,5">
                                             <CheckBox Content="IKZE" FontSize="16" Margin="0,5" x:Name="UOPikzeCheck"/>
                                             <TextBox x:Name="UOPikzeInput" FontSize="16" Width="100" Margin="5" ToolTip="Wpłata na IKZE"/>

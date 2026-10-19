@@ -26,10 +26,7 @@ namespace PolishTaxCalc2026
             return Math.Round(baza * 0.09m, 2);
         }
 
-        public decimal CalculateTax(
-            decimal brutto,
-            decimal skladki,
-            decimal koszty = 3000m)
+        public decimal CalculateTax(decimal brutto, decimal skladki, decimal koszty = 3000m)
         {
             decimal taxBase = brutto - skladki - koszty;
 
@@ -58,13 +55,14 @@ namespace PolishTaxCalc2026
             return Math.Round(tax, 0, MidpointRounding.AwayFromZero);
         }
 
-        public decimal CalculateSolidarityTax(decimal dochod, decimal zus)
+        public decimal CalculateSolidarityTax(decimal dochod, decimal zus, decimal koszty = 3000m)
         {
-            decimal baza = dochod - zus;
+            decimal baza = dochod - zus - koszty;
 
-            if (baza <= 1000000m) return 0m;
+            if (baza <= 1000000m)
+                return 0m;
 
-            return Math.Round((baza - 1000000m) * 0.04m,2);
+            return Math.Round((baza - 1000000m) * 0.04m, 2);
         }
 
         public decimal CalculateNetto(decimal brutto)
