@@ -530,5 +530,9 @@ namespace PolishTaxCalc2026
             }
             
         }
+        private void ExportClick(object sender, RoutedEventArgs e)
+        {
+            Export.SaveAsText(ResultLabel.Content as string);
+        }
     }
 }

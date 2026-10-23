@@ -235,7 +235,7 @@
                 <Button Grid.Column="3" ToolTip="Oblicz" Click="CalcClick">
                     <Image Source="Resources/calculator.png" Width="100" Height="100"/>
                 </Button>
-                <Button Grid.Column="5" ToolTip="Eksport">
+                <Button Grid.Column="5" ToolTip="Eksport" Click="ExportClick">
                     <Image Source="Resources/export.png" Width="100" Height="100"/>
                 </Button>
             </Grid>
