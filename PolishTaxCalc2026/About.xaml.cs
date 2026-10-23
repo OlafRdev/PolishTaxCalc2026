@@ -27,6 +27,12 @@ namespace PolishTaxCalc2026
             Date.Text = $"OlafRdev, {miesiace[10]} {rok}";
         }
 
+        private void Info_Click(object sender, RoutedEventArgs e)
+        {
+            string message = "Wyniki mają charakter orientacyjny i nie stanowią porady podatkowej ani prawnej.\n \nKalkulator stosuje uproszczenia (m.in. pełny rok składek ZUS, brak wszystkich ulg i szczególnych przypadków).\n \nPrzed podjęciem decyzji skonsultuj się z doradcą podatkowym lub sprawdź dane na podatki.gov.pl i zus.pl.";
+            MessageBox.Show(message, "Informacje użytkowe", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
         private void OK_Click(object sender, RoutedEventArgs e)
         {
             Close();
