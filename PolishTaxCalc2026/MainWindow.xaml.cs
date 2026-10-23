@@ -491,7 +491,7 @@ namespace PolishTaxCalc2026
                     decimal nfz = calculator.CalculateYearlyNFZ(income, selectedZus, chorobowe);
                     decimal soltax = calculator.CalculateSolidarityTax(income, selectedZus, chorobowe);
                     decimal total = tax + zus + nfz + soltax;
-                    decimal net = revenue - total;
+                    decimal net = revenue - costs - total;
 
                     ResultLabel.Content =
                         $"Podatek PIT: {tax:C}\n" +
@@ -533,11 +533,11 @@ namespace PolishTaxCalc2026
 
 
                     LumpSumRate rate = GetLumpSumRate();
-                    decimal tax = calculator.CalculateTax(revenue, rate);
                     decimal zus = ZusCalc.CalculateYearlyZUS(selectedZus, chorobowe);
+                    decimal tax = calculator.CalculateTax(revenue, rate, zus);
                     decimal nfz = calculator.CalculateYearlyNFZ(revenue);
                     decimal total = tax + zus + nfz;
-                    decimal net = revenue - total;
+                    decimal net = revenue - costs - total;
 
                     ResultLabel.Content =
                         $"Podatek PIT: {tax:C}\n" +

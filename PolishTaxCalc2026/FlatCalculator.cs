@@ -11,12 +11,17 @@ namespace PolishTaxCalc2026
     {
         ZusCalculator ZusCalc = new ZusCalculator();
 
+        const decimal limitSkladki = 14100m;
         public decimal CalculateTax(decimal income, ZusType zusType, bool chorobowe)
         {
             decimal zus = ZusCalc.CalculateYearlyZUS(zusType, chorobowe);
-            decimal tax = (income - zus) * 0.19m;
-            tax = Math.Round(tax, 2);
-            return tax;
+            decimal nfz = CalculateYearlyNFZ(income, zusType, chorobowe);
+
+            decimal baza = income - zus - Math.Min(nfz, limitSkladki);
+            if (baza < 0) baza = 0;
+
+            baza = Math.Round(baza, 0, MidpointRounding.AwayFromZero);
+            return Math.Round(baza * 0.19m, 0, MidpointRounding.AwayFromZero);
         }
 
         public decimal CalculateNFZ(decimal income, ZusType zusType, bool chorobowe)

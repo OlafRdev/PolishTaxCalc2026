@@ -6,6 +6,12 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <ApplicationIcon>Resources\icon.ico</ApplicationIcon>
+    <Version>0.9.0</Version>
+    <Title>PolishTaxCalc2026</Title>
+    <Company>OlafRdev</Company>
+    <Product>$(AssemblyName)</Product>
+    <NeutralLanguage>pl-PL</NeutralLanguage>
   </PropertyGroup>
 
   <ItemGroup>

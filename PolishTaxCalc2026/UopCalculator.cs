@@ -8,12 +8,14 @@ namespace PolishTaxCalc2026
 {
     internal class UopCalculator
     {
+        const decimal limitSkladek = 30 * 9420;
         public decimal CalculateSocialContributions(decimal brutto)
         {
-            decimal emerytalna = 9.76m;
-            decimal rentowa = 1.5m;
-            decimal chorobowa = 2.45m;
-            decimal skladki = (emerytalna + rentowa + chorobowa)/100;
+            decimal emerytalna = 0.976m;
+            decimal rentowa = 0.015m;
+            decimal chorobowa = 0.0245m;
+            decimal baza = Math.Min(brutto, limitSkladek);
+            decimal skladki = baza * (emerytalna + rentowa) + brutto * chorobowa;
             return Math.Round(brutto * skladki, 2);
         }
 
