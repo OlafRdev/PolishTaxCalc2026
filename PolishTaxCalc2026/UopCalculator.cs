@@ -11,12 +11,12 @@ namespace PolishTaxCalc2026
         const decimal limitSkladek = 30 * 9420;
         public decimal CalculateSocialContributions(decimal brutto)
         {
-            decimal emerytalna = 0.976m;
+            decimal emerytalna = 0.0976m;
             decimal rentowa = 0.015m;
             decimal chorobowa = 0.0245m;
             decimal baza = Math.Min(brutto, limitSkladek);
             decimal skladki = baza * (emerytalna + rentowa) + brutto * chorobowa;
-            return Math.Round(brutto * skladki, 2);
+            return Math.Round(skladki, 2);
         }
 
         public decimal CalculateHealthContribution(decimal brutto,decimal skladki)

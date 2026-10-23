@@ -14,8 +14,10 @@ namespace PolishTaxCalc2026
         public decimal CalculateTax(decimal income, ZusType zusType, bool chorobowe)
         {
             decimal zus = ZusCalc.CalculateYearlyZUS(zusType, chorobowe);
-            income = income - zus;
+            income = Math.Max(0m, income - zus);
+            income = Math.Round(income, 0, MidpointRounding.AwayFromZero);
             decimal tax;
+
             if (income <= 30000)
             {
                 tax = 0;
@@ -33,9 +35,8 @@ namespace PolishTaxCalc2026
             {
                 tax = 0;
             }
-            
-            tax = Math.Round(tax, 2);
-            return tax;
+
+            return Math.Round(tax, 0, MidpointRounding.AwayFromZero);
         }
 
 
@@ -64,8 +65,7 @@ namespace PolishTaxCalc2026
             income = income - zus;
             if (income > 1000000m)
             {
-                solidarityTax = (income - 1000000m) * 0.04m;
-                solidarityTax = Math.Round(solidarityTax, 2);
+                solidarityTax = Math.Round((income - 1000000m) * 0.04m, 0, MidpointRounding.AwayFromZero);
             }
             return solidarityTax;
         }
