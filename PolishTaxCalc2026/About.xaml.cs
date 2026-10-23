@@ -23,7 +23,7 @@ namespace PolishTaxCalc2026
         int rok = 2026;
         public About()
         {
-            InitializeComponent();
+            InitializeComponent(); 
             Date.Text = $"OlafRdev, {miesiace[10]} {rok}";
         }
 

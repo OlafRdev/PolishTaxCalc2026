@@ -8,7 +8,7 @@ namespace PolishTaxCalc2026
 {
     internal class LumpSumCalculator
     {
-        public decimal CalculateTax(decimal revenue, LumpSumRate rate)
+        public decimal CalculateTax(decimal revenue, LumpSumRate rate, decimal zus)
         {
             decimal taxRate = rate switch
             {
@@ -24,33 +24,25 @@ namespace PolishTaxCalc2026
                 LumpSumRate.Rate17 => 0.17m,
                 _ => 0.12m
             };
-            return Math.Round(revenue * taxRate, 2);
+
+            decimal nfz = CalculateYearlyNFZ(revenue);
+            decimal baza = revenue - zus - nfz * 0.5m;
+            if (baza < 0) baza = 0;
+            baza = Math.Round(baza, 0, MidpointRounding.AwayFromZero);
+            return Math.Round(baza * taxRate, 0, MidpointRounding.AwayFromZero);
         }
+
+
         public decimal CalculateNFZ(decimal revenue)
         {
-            decimal nfz = 0m;
-
-            if (revenue < 60000m)
-            {
-                nfz = 498.35m;
-            }
-            else if (revenue >= 60000m && revenue <= 300000m)
-            {
-                nfz = 830.58m;
-            }
-            else
-            {
-                nfz = 1495.04m;
-            }
-
-            return nfz;
+            if (revenue <= 60000m) return 498.35m;
+            if (revenue <= 300000m) return 830.58m;
+            return 1495.04m;
         }
 
         public decimal CalculateYearlyNFZ(decimal revenue)
         {
-            decimal nfz = CalculateNFZ(revenue);
-            nfz = Math.Round(nfz * 12, 2);
-            return nfz;
+            return Math.Round(CalculateNFZ(revenue) * 12, 2);
         }
     }
 }
