@@ -29,40 +29,17 @@ namespace PolishTaxCalc2026
 
         private void EditCut(object sender, RoutedEventArgs e)
         {
-            if (revenueInput.IsFocused)
-            {
-                Clipboard.SetText(revenueInput.Text);
-                revenueInput.Text = "";
-            }
-            else if (costsInput.IsFocused)
-            {
-                Clipboard.SetText(costsInput.Text);
-                costsInput.Text = "";
-            }
+            (FocusManager.GetFocusedElement(this) as TextBox)?.Cut();
         }
 
         private void EditCopy(object sender, RoutedEventArgs e)
         {
-            if (revenueInput.IsFocused)
-            {
-                Clipboard.SetText(revenueInput.Text);
-            }
-            else if (costsInput.IsFocused)
-            {
-                Clipboard.SetText(costsInput.Text);
-            }
+            (FocusManager.GetFocusedElement(this) as TextBox)?.Copy();
         }
 
         private void EditPaste(object sender, RoutedEventArgs e)
         {
-            if (revenueInput.IsFocused)
-            {
-                revenueInput.Text = Clipboard.GetText();
-            }
-            else if (costsInput.IsFocused)
-            {
-                costsInput.Text = Clipboard.GetText();
-            }
+            (FocusManager.GetFocusedElement(this) as TextBox)?.Paste();
         }
 
         private void HelpAbout(object sender, RoutedEventArgs e)
@@ -128,11 +105,11 @@ namespace PolishTaxCalc2026
             }
             else if (TaxTabs.SelectedItem == FlatTaxTab)
             {
-                MessageBox.Show("Podatek liniowy\n\nPodatek liniowy jest formą opodatkowania PIT, w której obowiązuje jednolita stawka podatku w wysokości 19%.\n \nW przypadku tej formy opodatkowania nie ma kwoty wolnej od podatku, ani możliwości skorzystania z ulg.", "Podatek liniowy", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Podatek liniowy\n\nPodatek liniowy jest formą opodatkowania PIT, w której obowiązuje jednolita stawka podatku w wysokości 19%.\n \nW przypadku tej formy opodatkowania nie ma możliwości skorzystania z kwoty wolnej od podatku.", "Podatek liniowy", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             else if (TaxTabs.SelectedItem == LumpSumTab)
             {
-                MessageBox.Show("Ryczałt od przychodów ewidencjonowanych\n\nRyczałt od przychodów ewidencjonowanych jest formą opodatkowania PIT, w której obowiązuje zryczałtowana stawka podatku w wysokości zależnej od rodzaju prowadzonej działalności.\n \nW przypadku tej formy opodatkowania nie ma kwoty wolnej od podatku, ani możliwości skorzystania z ulg.", "Ryczałt od przychodów ewidencjonowanych", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Ryczałt od przychodów ewidencjonowanych\n\nRyczałt od przychodów ewidencjonowanych jest formą opodatkowania PIT, w której obowiązuje zryczałtowana stawka podatku w wysokości zależnej od rodzaju prowadzonej działalności.\n \nW przypadku tej formy opodatkowania nie ma możliwości skorzystania z kwoty wolnej od podatku.", "Ryczałt od przychodów ewidencjonowanych", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -220,7 +197,9 @@ namespace PolishTaxCalc2026
 
                 decimal deductibleZus = Math.Round(zus * taxableShare, 2);
 
-                decimal deductibleCosts = Math.Round(3000m * taxableShare, 2);
+                decimal baseCosts = UOPcommuteCheck.IsChecked == true ? 3600m : 3000m;
+
+                decimal deductibleCosts = Math.Min(baseCosts, taxableIncome);
 
                 decimal ikzeRelief = reliefCalculator.CalcIKZE(ikze, false);
 
@@ -235,6 +214,8 @@ namespace PolishTaxCalc2026
                 tax -= childrenRelief;
 
                 if (tax < 0m) tax = 0m;
+
+                tax = Math.Round(tax, 0, MidpointRounding.AwayFromZero);
 
                 decimal soltax = calculator.CalculateSolidarityTax(taxableIncome, deductibleZus, deductibleCosts);
 
@@ -307,7 +288,7 @@ namespace PolishTaxCalc2026
                     return;
                 }
 
-                decimal income = revenue - costs;
+                decimal income = Math.Max(0m, revenue - costs);
 
                 if (TaxTabs.SelectedItem == ProgTaxTab)
                 {
@@ -339,16 +320,18 @@ namespace PolishTaxCalc2026
                     ProgCalculator calculator = new ProgCalculator();
                     ReliefCalculator reliefCalculator = new ReliefCalculator();
 
-                    decimal returnRelief = 0m;
+                    decimal returnExempt = 0m;
 
                     if (JDGreturnCheck.IsChecked == true)
                     {
-                        returnRelief = reliefCalculator.CalcReturnRelief(revenue);
+                        returnExempt = reliefCalculator.CalcReturnRelief(revenue);
                     }
 
-                    decimal taxableRevenue = revenue - returnRelief;
+                    decimal taxableRevenue = revenue - returnExempt;
+                    decimal taxableShare = revenue > 0m ? taxableRevenue / revenue : 0m;
 
-                    income = taxableRevenue - costs;
+                    decimal deductibleCosts = Math.Round(costs * taxableShare, 2);
+                    income = Math.Max(0m, taxableRevenue - deductibleCosts);
 
                     if (income < 0)
                     {
@@ -417,7 +400,7 @@ namespace PolishTaxCalc2026
 
                     decimal tax;
 
-                    tax = calculator.CalculateTax(taxBase, selectedZus, chorobowe );
+                    tax = calculator.CalculateTax(taxBase, selectedZus, chorobowe);
 
                     int children = 0;
 
@@ -437,11 +420,8 @@ namespace PolishTaxCalc2026
                     decimal childrenRelief = reliefCalculator.CalcChildrenRelief(children);
 
                     tax -= childrenRelief;
-
-                    if (tax < 0)
-                    {
-                        tax = 0;
-                    }
+                    if (tax < 0) tax = 0;
+                    tax = Math.Round(tax, 0, MidpointRounding.AwayFromZero);
 
                     decimal zus = ZusCalc.CalculateYearlyZUS(selectedZus, chorobowe);
                     decimal nfz = calculator.CalculateYearlyNFZ(income, selectedZus, chorobowe);
@@ -534,7 +514,8 @@ namespace PolishTaxCalc2026
 
                     LumpSumRate rate = GetLumpSumRate();
                     decimal zus = ZusCalc.CalculateYearlyZUS(selectedZus, chorobowe);
-                    decimal tax = calculator.CalculateTax(revenue, rate, zus);
+                    decimal zusDeductible = ZusCalc.CalculateYearlyDeductibleZUS(selectedZus, chorobowe);
+                    decimal tax = calculator.CalculateTax(revenue, rate, zusDeductible);
                     decimal nfz = calculator.CalculateYearlyNFZ(revenue);
                     decimal total = tax + zus + nfz;
                     decimal net = revenue - costs - total;

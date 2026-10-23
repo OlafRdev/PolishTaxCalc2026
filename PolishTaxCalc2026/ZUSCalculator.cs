@@ -31,5 +31,13 @@ namespace PolishTaxCalc2026
             zus = Math.Round(zus * 12, 2);
             return zus;
         }
+
+        private const decimal FunduszPracyMonthly = 138.47m;
+
+        public decimal CalculateYearlyDeductibleZUS(ZusType zusType, bool chorobowe)
+        {
+            decimal fp = zusType == ZusType.Duzy ? FunduszPracyMonthly : 0m;
+            return Math.Round((CalculateZUS(zusType, chorobowe) - fp) * 12, 2);
+        }
     }
 }

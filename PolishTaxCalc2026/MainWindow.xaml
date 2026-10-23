@@ -83,6 +83,7 @@
                                             <TextBox  FontSize="16"  Width="50" ToolTip="Wysokość ulgi" x:Name="UOPtermoInput"/>
                                         </StackPanel>
                                         <CheckBox Content="Ulga na powrót" FontSize="16" Margin="0,5" x:Name="UOPreturnCheck"/>
+                                        <CheckBox Content="Dojazd z innej miejscowości" FontSize="16" Margin="0,5" x:Name="UOPcommuteCheck"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,5">
                                             <CheckBox Content="IKZE" FontSize="16" Margin="0,5" x:Name="UOPikzeCheck"/>
                                             <TextBox x:Name="UOPikzeInput" FontSize="16" Width="100" Margin="5" ToolTip="Wpłata na IKZE"/>
