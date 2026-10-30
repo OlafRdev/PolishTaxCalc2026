@@ -116,9 +116,11 @@ namespace PolishTaxCalc2026
         private void CalcClick(object sender, RoutedEventArgs e)
         {
             ZusCalculator ZusCalc = new ZusCalculator();
-
+            string SelectedTaxType = "";
             if(TaxType.SelectedItem == UOPtab)
             {
+                SelectedTaxType = "UOP";
+
                 if (!decimal.TryParse(incomeInput.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out decimal income))
                 {
                     MessageBox.Show("Podaj poprawne roczne wynagrodzenie brutto.", "Komunikat", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -223,6 +225,7 @@ namespace PolishTaxCalc2026
                 decimal net = income - total;
 
                 ResultLabel.Content =
+                    $"Typ rozliczenia podatku: {SelectedTaxType:C}\n" +
                     $"Roczny PIT: {tax:C}\n" +
                     $"Roczny ZUS: {zus:C}\n" +
                     $"Roczna składka zdrowotna: {nfz:C}\n" +
@@ -294,6 +297,7 @@ namespace PolishTaxCalc2026
                 {
                     ZusType selectedZus = ZusType.Duzy;
                     bool chorobowe = true;
+                    SelectedTaxType = "JDG(skala podatkowa)";
 
                     if (progUlgaZUS.IsChecked == true)
                     {
@@ -430,6 +434,7 @@ namespace PolishTaxCalc2026
                     decimal net = revenue - costs - total;
 
                     ResultLabel.Content =
+                        $"Typ rozliczenia podatku: {SelectedTaxType:C}\n" +
                         $"Podatek PIT: {tax:C}\n" +
                         $"Roczny ZUS: {zus:C}\n" +
                         $"Roczna składka zdrowotna: {nfz:C}\n" +
@@ -441,6 +446,7 @@ namespace PolishTaxCalc2026
                 {
                     ZusType selectedZus = ZusType.Duzy;
                     bool chorobowe = true;
+                    SelectedTaxType = "JDG(podatek liniowy)";
 
                     if (flatUlgaZUS.IsChecked == true)
                     {
@@ -474,6 +480,7 @@ namespace PolishTaxCalc2026
                     decimal net = revenue - costs - total;
 
                     ResultLabel.Content =
+                        $"Typ rozliczenia podatku: {SelectedTaxType:C}\n" +
                         $"Podatek PIT: {tax:C}\n" +
                         $"Roczny ZUS: {zus:C}\n" +
                         $"Roczna składka zdrowotna: {nfz:C}\n" +
@@ -486,6 +493,7 @@ namespace PolishTaxCalc2026
                 {
                     ZusType selectedZus = ZusType.Duzy;
                     bool chorobowe = true;
+                    SelectedTaxType = "JDG(ryczałt)";
 
                     if (RyczaltUlgaZUS.IsChecked == true)
                     {
@@ -521,6 +529,7 @@ namespace PolishTaxCalc2026
                     decimal net = revenue - costs - total;
 
                     ResultLabel.Content =
+                        $"Typ rozliczenia podatku: {SelectedTaxType:C}\n" +
                         $"Podatek PIT: {tax:C}\n" +
                         $"Roczny ZUS: {zus:C}\n" +
                         $"Roczna składka zdrowotna: {nfz:C}\n" +
