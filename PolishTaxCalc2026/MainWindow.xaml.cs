@@ -119,7 +119,7 @@ namespace PolishTaxCalc2026
             string SelectedTaxType = "";
             if(TaxType.SelectedItem == UOPtab)
             {
-                SelectedTaxType = "UOP";
+                SelectedTaxType = "UoP";
 
                 if (!decimal.TryParse(incomeInput.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out decimal income))
                 {

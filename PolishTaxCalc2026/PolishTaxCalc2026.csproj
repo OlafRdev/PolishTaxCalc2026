@@ -2,16 +2,17 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <ApplicationIcon>Resources\icon.ico</ApplicationIcon>
-    <Version>0.9.0</Version>
+    <Version>1.0.0</Version>
     <Title>PolishTaxCalc2026</Title>
     <Company>OlafRdev</Company>
-    <Product>$(AssemblyName)</Product>
+    <Product>PolishTaxCalc2026</Product>
     <NeutralLanguage>pl-PL</NeutralLanguage>
+	  <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
 
   <ItemGroup>
