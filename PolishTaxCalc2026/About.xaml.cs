@@ -24,7 +24,7 @@ namespace PolishTaxCalc2026
         public About()
         {
             InitializeComponent(); 
-            Date.Text = $"OlafRdev, {miesiace[10]} {rok}";
+            Date.Text = $"OlafRdev, {miesiace[12]} {rok}";
         }
 
         private void Info_Click(object sender, RoutedEventArgs e)
