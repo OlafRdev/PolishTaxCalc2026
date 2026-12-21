@@ -2,7 +2,7 @@
 
 ## 🔍 Krótki opis
 
-PolishTaxCalc2026 to kalkulator podatkowy podatku dochodowego(PIT) na 2026 rok dla Umowy o Pracę i Jednoosobowej Działalności Gospodarczej z uwzględnieniem różnych typów podatków, przychodu, oraz ZUS czy dobrowolnego ubezpiecznia chorobowego.
+PolishTaxCalc2026 to kalkulator podatkowy podatku dochodowego (PIT) na 2026 rok dla Umowy o Pracę i Jednoosobowej Działalności Gospodarczej z uwzględnieniem różnych typów podatków, przychodu, oraz ZUS czy dobrowolnego ubezpieczenia chorobowego.
 
 Główną zaletą programu jest brak potrzeby instalacji i działanie 100% offline niezależnie od sieci.
 
@@ -25,7 +25,7 @@ Program nie przekazuje danych NIKOMU online. Działa całkowicie na komputerze.
 - Liczenie podatku dla Jednoosobowej Działalności Gospodarczej
 - Podział JDG na skalę, liniowy i ryczałt
 - Wiele stawek ryczałtu od 2% do 17%
-- Możliwość wyboru ZUS'u i dobrowolnego ubezpieczenia chorobowego
+- Możliwość wyboru ZUS-u i dobrowolnego ubezpieczenia chorobowego
 - Informacje o systemach podatkowych
 - Możliwość eksportu do .txt
 
@@ -44,7 +44,7 @@ Przed podjęciem decyzji skonsultuj się z doradcą podatkowym lub sprawdź dane
 
 ## 🖼️ Oznaczenie
 
-Icons by Icon8(ikony pobrane ze strony Icons8)
+Icons by [Icons8](https://icons8.com) (ikony pobrane ze strony Icons8)
 
 ## 🧑🏻‍💻 Autor
 
